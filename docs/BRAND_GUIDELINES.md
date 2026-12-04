@@ -1,0 +1,2 @@
+# Provisional identity
+Original abstract wing motif: midnight navy, champagne gold, cloud white, aviation blue. This is an independent concept, not the aircraft manufacturer's mark. Assets: logo.svg, logo-horizontal.svg, logo-white.svg, favicon.svg. Retain ample clear space and do not stretch the mark. Name clearance and client approval are required. No trademark authorization is implied. No actual aircraft photographs are included in the current commit.

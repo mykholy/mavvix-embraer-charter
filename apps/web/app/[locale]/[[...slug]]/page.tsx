@@ -9,7 +9,8 @@ type Props={params:Promise<{locale:string;slug?:string[]}>;searchParams:Promise<
 const lists:Record<string,string>={services:'service',aircraft:'aircraft',industries:'industry',insights:'article',faq:'faq'};
 const base=()=>process.env.PUBLIC_SITE_URL||'http://localhost:3000';
 export async function generateMetadata({params}:Props):Promise<Metadata>{const {locale,slug=[]}=await params;const l=locale==='ar'?'ar':'en',p=slug[0]||'home',item=slug[1]&&lists[p]?await entry(lists[p],slug[1]):await entry('page',p);const title=item?.seo?.[l]?.title||local(item?.title,l)||p;const description=item?.seo?.[l]?.description||local(item?.summary,l)||undefined;const suffix=slug.length?'/'+slug.join('/'):'';
-return {title:title+' | Embraer Charter',description,alternates:{canonical:base()+'/'+l+suffix,languages:{en:base()+'/en'+suffix,ar:base()+'/ar'+suffix}},robots:{index:process.env.PUBLIC_LAUNCH==='true',follow:process.env.PUBLIC_LAUNCH==='true'},openGraph:{title,description,locale:l==='ar'?'ar_EG':'en_US',type:'website'}}}
+const config=await site();const brand=config.settings.brand||{};const favicon=media(brand.favicon)||'/brand/favicon.svg';
+return {title:title+' | '+(brand.name||'Embraer Charter'),icons:{icon:favicon},description,alternates:{canonical:base()+'/'+l+suffix,languages:{en:base()+'/en'+suffix,ar:base()+'/ar'+suffix}},robots:{index:process.env.PUBLIC_LAUNCH==='true',follow:process.env.PUBLIC_LAUNCH==='true'},openGraph:{title,description,locale:l==='ar'?'ar_EG':'en_US',type:'website'}}}
 export default async function Page({params,searchParams}:Props){const {locale,slug=[]}=await params;if(locale!=='en'&&locale!=='ar')notFound();const l=locale as Locale,ar=l==='ar',t=(en:string,a:string)=>ar?a:en,query=await searchParams,p=slug[0]||'home';
  const quote='/'+l+'/quote';
  if(slug.length>2)notFound();

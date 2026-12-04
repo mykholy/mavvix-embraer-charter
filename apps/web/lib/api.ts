@@ -4,7 +4,8 @@ export type Entry={id:number;kind:string;slug:string;title:Localized;summary:Loc
 export type Site={settings:Record<string,Record<string,string>>;launch:boolean};
 export const apiUrl=()=> (process.env.API_URL||'http://127.0.0.1:8000').replace(/\/$/,'');
 export const local=(v:Localized|undefined,l:Locale)=>v?.[l]||'';
-export async function get<T>(path:string):Promise<T|null>{const res=await fetch(apiUrl()+'/api/v1'+path,{cache:'no-store',signal:AbortSignal.timeout(10000)});if(res.status===404)return null;if(!res.ok)throw new Error('Content service unavailable');return res.json();}
+export function internalHeaders():Record<string,string>{const token=process.env.CHARTER_INTERNAL_API_TOKEN;return token?{'X-Charter-Internal-Token':token}:{};}
+export async function get<T>(path:string):Promise<T|null>{const res=await fetch(apiUrl()+'/api/v1'+path,{headers:internalHeaders(),cache:'no-store',signal:AbortSignal.timeout(10000)});if(res.status===404)return null;if(!res.ok)throw new Error('Content service unavailable');return res.json();}
 export async function entries(kind:string,q=''){return (await get<{data:Entry[]}>('/content/'+kind+(q?'?q='+encodeURIComponent(q):'')))?.data||[];}
 export async function entry(kind:string,slug:string){return get<Entry>('/content/'+kind+'/'+encodeURIComponent(slug));}
 export async function site(){const s=await get<Site>('/site');if(!s)throw new Error('Site configuration unavailable');return s;}
