@@ -28,14 +28,18 @@ test('submit complete charter inquiry and receive a reference',async({page},info
 });
 
 test('public pages and responsive captures',async({page},info)=>{
+  test.setTimeout(90000);
   for(const locale of ['en','ar']){
     for(const route of ['', '/services','/aircraft','/about','/contact','/quote','/industries','/insights']){
       const response=await page.goto('/'+locale+route);
       expect(response?.status()).toBe(200);
       await expect(page.getByRole('heading',{level:1})).toBeVisible();
-      const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth+2);
-      expect(overflow,'Horizontal overflow at '+locale+route).toBe(false);
-      if(['','/aircraft','/quote'].includes(route)){
+      const overflow=await page.evaluate(()=>{
+        const width=document.documentElement.clientWidth;
+        return {width,scroll:document.documentElement.scrollWidth,offenders:Array.from(document.querySelectorAll('body *')).map(el=>({el,rect:el.getBoundingClientRect()})).filter(({rect})=>rect.width>0&&(rect.right>width+2||rect.left< -2)).slice(0,12).map(({el,rect})=>({tag:el.tagName,cls:el.getAttribute('class'),left:Math.round(rect.left),right:Math.round(rect.right)}))};
+      });
+      expect(overflow.scroll,'Horizontal overflow at '+locale+route+' '+JSON.stringify(overflow)).toBeLessThanOrEqual(overflow.width+2);
+      if(['','/aircraft','/quote','/contact'].includes(route)){
         await page.screenshot({path:info.outputPath(locale+'-'+(route.slice(1)||'home')+'.png'),fullPage:true,animations:'disabled'});
       }
     }
