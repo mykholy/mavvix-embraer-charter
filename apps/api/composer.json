@@ -30,7 +30,7 @@
       "@php artisan package:discover --ansi",
       "@php artisan filament:upgrade"
     ],
-    "test": "@php artisan test"
+    "test": "@php vendor/bin/phpunit"
   },
   "config": {
     "sort-packages": true

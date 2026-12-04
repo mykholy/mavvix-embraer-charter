@@ -15,7 +15,7 @@ class PublicController {
  public function content(Request $r,string $kind,?string $slug=null){
   $q=ContentEntry::where('kind',$kind)->where('status','published')->orderBy('sort_order')->orderBy('id');
   if($slug)return response()->json($q->where('slug',$slug)->firstOrFail());
-  if($r->filled('q')){$term=mb_substr((string)$r->input('q'),0,100);$q->where('title','like','%'.$term.'%');}
+  if($r->filled('q')){$term=mb_substr((string)$r->input('q'),0,100);$q->where(fn($query)=>$query->where('title->en','like','%'.$term.'%')->orWhere('title->ar','like','%'.$term.'%')->orWhere('summary->en','like','%'.$term.'%')->orWhere('summary->ar','like','%'.$term.'%'));}
   return response()->json($q->paginate(24));
  }
  public function inquiry(Request $r){
