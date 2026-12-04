@@ -12,3 +12,6 @@ No fake statistics, fleet ownership, aircraft specifications, certifications, co
 
 ## 2026-12-04 continuation (PR #1)
 Added quotation management, PDF export, editorial content, configurable section builder, content revisions, production internal API authentication, staff management, typed appearance settings, original SVG logo variants, and published content snapshots preserving the live version while drafts are edited. One conceptual cargo hero image was generated outside GitHub but not transferred into the repository. No runtime verification: GitHub Actions reports failure with zero jobs and the local environment cannot resolve GitHub or install Composer dependencies. CodeRabbit review is rate limited. Do not treat the PR as a tested release.
+
+## Verified baseline
+The 2026-12-04 CI run 47372222475 is green (six PHPUnit tests, 23 assertions, two browser tests, successful Next.js build and type checking). PR #1 merged. Remaining scope and production verification gaps above still apply. Expanded browser QA is in a separate PR. Actual company aircraft ownership, trademarks, licenses, contact data and live deployment remain unverified.

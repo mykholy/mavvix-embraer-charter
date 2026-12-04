@@ -54,8 +54,24 @@ jobs:
           done
           cat /tmp/charter-api.log /tmp/charter-web.log
           exit 1
+      - name: Create disposable CI administrator
+        working-directory: apps/api
+        run: |
+          password="$(openssl rand -hex 24)"
+          echo "::add-mask::$password"
+          echo "TEST_ADMIN_EMAIL=ci-admin@example.com" >> "$GITHUB_ENV"
+          echo "TEST_ADMIN_PASSWORD=$password" >> "$GITHUB_ENV"
+          TEST_ADMIN_PASSWORD="$password" php artisan tinker --execute='\App\Models\User::create(["name"=>"CI administrator","email"=>"ci-admin@example.com","password"=>getenv("TEST_ADMIN_PASSWORD"),"role"=>"super_admin"]);'
       - name: Browser tests
         working-directory: apps/web
         run: |
           npx playwright install --with-deps chromium
           npm test
+      - name: Upload browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-evidence
+          path: apps/web/test-results/
+          retention-days: 7
+          if-no-files-found: ignore
