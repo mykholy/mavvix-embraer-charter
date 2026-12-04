@@ -1,2 +1,60 @@
-import {test,expect} from '@playwright/test';
-test('English and Arabic homepage, navigation and inquiry form',async({page})=>{await page.goto('/en');await expect(page.getByRole('heading',{level:1})).toContainText('Worldwide aircraft charter');await page.goto('/ar');await expect(page.locator('html')).toHaveAttribute('dir','rtl');await page.goto('/en/quote');await expect(page.getByRole('heading',{level:1})).toContainText('Request a quote');await page.getByLabel('Requirements').fill('Automated test fixture');await page.getByRole('button',{name:'Continue'}).click();await expect(page.getByLabel('Full name')).toBeVisible();});
+import { test, expect } from '@playwright/test';
+
+test('English and Arabic homepage, navigation and inquiry form',async({page})=>{
+  await page.goto('/en');
+  await expect(page.getByRole('heading',{level:1})).toContainText('Worldwide aircraft charter');
+  await page.goto('/ar');
+  await expect(page.locator('html')).toHaveAttribute('dir','rtl');
+  await page.goto('/en/quote');
+  await expect(page.getByRole('heading',{level:1})).toContainText('Request a quote');
+  await page.getByLabel('Requirements').fill('Automated test fixture');
+  await page.getByRole('button',{name:'Continue'}).click();
+  await expect(page.getByLabel('Full name')).toBeVisible();
+});
+
+test('submit complete charter inquiry and receive a reference',async({page},info)=>{
+  await page.goto('/en/quote?type=private');
+  await page.getByLabel('Requirements').fill('CI test fixture only — request for browser validation.');
+  await page.getByRole('button',{name:'Continue'}).click();
+  await page.getByLabel('Full name').fill('CI fixture');
+  await page.getByLabel('Email').fill('ci-'+info.project.name+'@example.com');
+  await page.getByLabel('International phone').fill('+10000000000');
+  await page.getByRole('button',{name:'Continue'}).click();
+  await page.getByRole('checkbox').check();
+  await page.getByRole('button',{name:'Submit inquiry'}).click();
+  await expect(page.getByRole('heading',{name:'Inquiry received'})).toBeVisible();
+  await expect(page.locator('.formcard code')).toHaveText(/^[0-9a-f-]{36}$/);
+  await expect(page.getByText('This is not a confirmed booking.')).toBeVisible();
+});
+
+test('public pages and responsive captures',async({page},info)=>{
+  test.setTimeout(90000);
+  for(const locale of ['en','ar']){
+    for(const route of ['', '/services','/aircraft','/about','/contact','/quote','/industries','/insights']){
+      const response=await page.goto('/'+locale+route);
+      expect(response?.status()).toBe(200);
+      await expect(page.getByRole('heading',{level:1})).toBeVisible();
+      const overflow=await page.evaluate(()=>{
+        const width=document.documentElement.clientWidth;
+        return {width,scroll:document.documentElement.scrollWidth,offenders:Array.from(document.querySelectorAll('body *')).map(el=>({el,rect:el.getBoundingClientRect()})).filter(({rect})=>rect.width>0&&(rect.right>width+2||rect.left< -2)).slice(0,12).map(({el,rect})=>({tag:el.tagName,cls:el.getAttribute('class'),left:Math.round(rect.left),right:Math.round(rect.right)}))};
+      });
+      expect(overflow.scroll,'Horizontal overflow at '+locale+route+' '+JSON.stringify(overflow)).toBeLessThanOrEqual(overflow.width+2);
+      if(['','/aircraft','/quote','/contact'].includes(route)){
+        await page.screenshot({path:info.outputPath(locale+'-'+(route.slice(1)||'home')+'.png'),fullPage:true,animations:'disabled'});
+      }
+    }
+  }
+});
+
+test('staff can sign in and open admin dashboard',async({page},info)=>{
+  const email=process.env.TEST_ADMIN_EMAIL,password=process.env.TEST_ADMIN_PASSWORD;
+  test.skip(!email||!password,'CI-only credentials not configured');
+  const api=process.env.TEST_ADMIN_URL||'http://127.0.0.1:8000';
+  await page.goto(api+'/admin');
+  await page.locator('input[type=email]').fill(email!);
+  await page.locator('input[type=password]').fill(password!);
+  await page.getByRole('button',{name:/sign in/i}).click();
+  await expect(page).toHaveURL(/\/admin\/?$/,{timeout:20000});
+  await expect(page.getByText('Dashboard',{exact:true}).first()).toBeVisible();
+  await page.screenshot({path:info.outputPath('admin.png'),fullPage:true,animations:'disabled'});
+});
