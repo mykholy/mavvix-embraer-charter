@@ -9,6 +9,7 @@ class DatabaseSeeder extends Seeder {
   SiteSetting::firstOrCreate(['key'=>'appearance'],['value'=>['primary'=>'#071426','secondary'=>'#102D4B','accent'=>'#2785C4','gold'=>'#C8A66A','background'=>'#F5F7FA','text'=>'#071426']]);
   SiteSetting::firstOrCreate(['key'=>'contact'],['value'=>[]]);
   SiteSetting::firstOrCreate(['key'=>'navigation'],['value'=>['home'=>'Home','services'=>'Services','aircraft'=>'Aircraft','about'=>'About','contact'=>'Contact']]);
+  $this->call(PrivacySeeder::class);
   $entries=[
    ['page','home','Worldwide aircraft charter','تأجير الطائرات للأسواق الدولية','Air cargo and executive aviation inquiries, tailored to your requirements.','استفسارات تأجير طائرات الشحن وطيران رجال الأعمال وفق متطلباتك.'],
    ['page','about','About Embraer Charter','عن إمبراير شارتر','Based in Egypt, the company targets international aircraft charter inquiries.','شركة مقرها مصر وتستهدف استقبال طلبات تأجير الطائرات من الأسواق الدولية.'],
