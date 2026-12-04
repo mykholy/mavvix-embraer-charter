@@ -6,3 +6,18 @@
 
 /* The quick-inquiry panel overlaps the hero only when it immediately follows it. */
 .quick{margin-top:0}.hero+div>.quick{margin-top:-55px}.dark .textlink{color:var(--gold)}.dark .muted{color:#c5d2e1}
+
+/* Self-hosted font assets, supplied by Fontsource. */
+body{font-family:'Inter Variable',Arial,system-ui,sans-serif}
+h1,h2,h3,.brand,.wordmark{font-family:'Manrope Variable','Inter Variable',Arial,sans-serif}
+html[dir=rtl] body,html[dir=rtl] h1,html[dir=rtl] h2,html[dir=rtl] h3,html[dir=rtl] .brand,html[dir=rtl] .wordmark{font-family:'IBM Plex Sans Arabic',Tahoma,Arial,sans-serif}
+.hero{isolation:isolate;overflow:hidden}
+.hero-visual,.hero-shade{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.hero-visual img{width:100%;height:100%;object-fit:cover;object-position:65% center}
+html[dir=rtl] .hero-visual.conceptual{transform:scaleX(-1)}
+html[dir=rtl] .hero-visual:not(.conceptual) img{object-position:left center}
+.hero-shade{background:linear-gradient(90deg,#071426f2 0%,#071426a8 43%,#0714260d 100%)}
+html[dir=rtl] .hero-shade{background:linear-gradient(270deg,#071426f2 0%,#071426a8 43%,#0714260d 100%)}
+.hero-credit{position:absolute;inset-inline-end:24px;bottom:65px;font-size:.68rem;line-height:1.4;color:#e6edf6;background:#071426b8;padding:5px 9px;max-width:calc(100% - 48px)}
+@media(max-width:900px){.hero-shade,html[dir=rtl] .hero-shade{background:linear-gradient(0deg,#071426f5 5%,#071426a8 65%,#07142640 100%)}.hero-visual img{object-position:68% center}.hero-credit{bottom:60px;font-size:.64rem}}
+@media(max-width:580px){.hero-credit{bottom:58px}}

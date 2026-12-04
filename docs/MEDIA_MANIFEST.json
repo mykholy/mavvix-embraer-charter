@@ -25,9 +25,13 @@
     "status": "provisional"
   },
   {
-    "path": "apps/web/public/brand/cargo-hero.webp",
+    "path": "apps/web/public/brand/cargo-hero.avif",
     "type": "AI-generated conceptual aviation photograph",
-    "status": "generated outside repository; binary transfer pending",
-    "note": "Not a photograph of actual company aircraft or operations."
+    "status": "integrated as homepage default hero",
+    "width": 1200,
+    "height": 614,
+    "bytes": 6426,
+    "sha256": "e15d3da4c666a49e8286120c7780e3769c30c8b795764f5763f35a00aa907989",
+    "note": "Original generated image optimized to AVIF; not a photograph of actual company aircraft or operations. Original source remains outside repository."
   }
 ]
