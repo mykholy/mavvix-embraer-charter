@@ -7,7 +7,14 @@ class HomepageSeeder extends Seeder {
   $home=ContentEntry::where('kind','page')->where('slug','home')->firstOrFail();
   $previous=$home->sections??[];
   // Only upgrade the original seeded layout; never replace a customized layout or a draft.
-  if($home->status!=='published'||($previous&&array_column($previous,'type')!==['coverage','process','industries','articles','responsibility']))return;
+  $legacy=[
+ ['type'=>'coverage','enabled'=>true],
+ ['type'=>'process','enabled'=>true],
+ ['type'=>'industries','title'=>['en'=>'Industries we welcome','ar'=>'القطاعات التي نستقبل استفساراتها'],'body'=>['en'=>'Commercial and executive aviation inquiries are reviewed individually.','ar'=>'تُراجع استفسارات الطيران التجاري وطيران رجال الأعمال بصورة فردية.'],'theme'=>'soft','enabled'=>true,'width'=>'wide'],
+ ['type'=>'articles','title'=>['en'=>'Aviation insights','ar'=>'رؤى الطيران'],'body'=>['en'=>'Understand charter inquiries, quotations and responsible information sharing.','ar'=>'تعرف على استفسارات التأجير وعروض الأسعار ومشاركة المعلومات بصورة مسؤولة.'],'enabled'=>true,'width'=>'wide'],
+ ['type'=>'responsibility','enabled'=>true]
+ ];
+  if($home->status!=='published'||($previous&&$previous!=$legacy))return;
   $block=fn($type,$en,$ar,$bodyEn='',$bodyAr='',$theme='light')=>['type'=>$type,'title'=>['en'=>$en,'ar'=>$ar],'body'=>['en'=>$bodyEn,'ar'=>$bodyAr],'theme'=>$theme,'enabled'=>true,'width'=>'wide','visibility'=>'all'];
   $home->update(['sections'=>[
    $block('quick','What are you looking for?','ما الخدمة التي تبحث عنها؟'),

@@ -3,3 +3,6 @@
 .sectionimage{width:100%;max-height:460px;object-fit:cover;margin:0 0 28px}.mobile-only{display:none}.dark .entry{color:var(--ink)}@media(max-width:767px){.desktop-only{display:none}.mobile-only{display:block}}
 
 .formgrid>*,.formcard label,.formcard input,.formcard select,.formcard textarea{min-width:0;max-width:100%}.formcard code{overflow-wrap:anywhere}.formactions{flex-wrap:wrap}
+
+/* The quick-inquiry panel overlaps the hero only when it immediately follows it. */
+.quick{margin-top:0}.hero+div>.quick{margin-top:-55px}.dark .textlink{color:var(--gold)}.dark .muted{color:#c5d2e1}
