@@ -1,8 +1,8 @@
 name: Build and test
 on:
   workflow_dispatch:
-  pull_request:
-    branches: [main]
+  push:
+    branches: [main, 'feat/**']
 permissions:
   contents: read
 jobs:
@@ -24,8 +24,8 @@ jobs:
         working-directory: apps/api
         run: |
           mkdir -p bootstrap/cache storage/framework/{cache/data,sessions,views} storage/logs storage/app/{public,private}
-          composer install --no-interaction --prefer-dist
           cp .env.example .env
+          composer install --no-interaction --prefer-dist
           php artisan key:generate
           touch database/database.sqlite
           echo "DB_DATABASE=$PWD/database/database.sqlite" >> "$GITHUB_ENV"
@@ -33,7 +33,9 @@ jobs:
           php artisan storage:link
       - name: Backend tests
         working-directory: apps/api
-        run: DB_DATABASE=:memory: php artisan test
+        env:
+          DB_DATABASE: ':memory:'
+        run: vendor/bin/phpunit
       - name: Install and build frontend
         working-directory: apps/web
         run: |
@@ -42,8 +44,8 @@ jobs:
           npm run typecheck
       - name: Start services
         run: |
-          (cd apps/api && php artisan serve --host=127.0.0.1 --port=8000 > /tmp/charter-api.log 2>&1 &)
-          (cd apps/web && npm run dev -- --hostname 127.0.0.1 > /tmp/charter-web.log 2>&1 &)
+          (cd apps/api && nohup php artisan serve --host=127.0.0.1 --port=8000 > /tmp/charter-api.log 2>&1 &)
+          (cd apps/web && nohup npm run dev -- --hostname 127.0.0.1 > /tmp/charter-web.log 2>&1 &)
           for i in $(seq 1 60); do
             if curl -fsS http://127.0.0.1:8000/up >/dev/null && curl -fsS http://127.0.0.1:3000/en >/dev/null; then exit 0; fi
             sleep 2
