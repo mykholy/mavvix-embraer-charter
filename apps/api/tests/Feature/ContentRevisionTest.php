@@ -14,5 +14,6 @@ class ContentRevisionTest extends TestCase{
  $entry->revisions()->firstOrFail()->restoreDraft();
  $this->assertEquals('Before',$entry->fresh()->title['en']);
  $this->assertEquals('draft',$entry->fresh()->status);
+ $this->getJson('/api/v1/content/page/revision-test')->assertJsonPath('title.en','After');
  }
 }
