@@ -3,8 +3,6 @@ on:
   workflow_dispatch:
   push:
     branches: [main, 'feat/**']
-  pull_request:
-    branches: [main]
 permissions:
   contents: read
 jobs:
@@ -26,8 +24,8 @@ jobs:
         working-directory: apps/api
         run: |
           mkdir -p bootstrap/cache storage/framework/{cache/data,sessions,views} storage/logs storage/app/{public,private}
-          composer install --no-interaction --prefer-dist
           cp .env.example .env
+          composer install --no-interaction --prefer-dist
           php artisan key:generate
           touch database/database.sqlite
           echo "DB_DATABASE=$PWD/database/database.sqlite" >> "$GITHUB_ENV"
@@ -35,7 +33,9 @@ jobs:
           php artisan storage:link
       - name: Backend tests
         working-directory: apps/api
-        run: DB_DATABASE=:memory: vendor/bin/phpunit
+        env:
+          DB_DATABASE: ':memory:'
+        run: vendor/bin/phpunit
       - name: Install and build frontend
         working-directory: apps/web
         run: |
