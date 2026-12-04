@@ -13,10 +13,11 @@ class PublicController {
   return response()->json(['settings'=>SiteSetting::whereIn('key',['brand','navigation','contact','appearance'])->pluck('value','key'),'launch'=>config('charter.public_launch')]);
  }
  public function content(Request $r,string $kind,?string $slug=null){
-  $q=ContentEntry::where('kind',$kind)->where('status','published')->orderBy('sort_order')->orderBy('id');
-  if($slug)return response()->json($q->where('slug',$slug)->firstOrFail());
-  if($r->filled('q')){$term=mb_substr((string)$r->input('q'),0,100);$q->where('title','like','%'.$term.'%');}
-  return response()->json($q->paginate(24));
+  $q=ContentEntry::where('published_payload->kind',$kind)->whereNotNull('published_at')->orderBy('id');
+  if($slug)return response()->json($q->where('published_payload->slug',$slug)->firstOrFail()->publicPayload());
+  $r->validate(['q'=>'nullable|string|max:100','page'=>'nullable|integer|min:1|max:1000']);
+  if($r->filled('q')){$term=$r->string('q')->toString();$q->where(fn($query)=>$query->where('published_payload->title->en','like','%'.$term.'%')->orWhere('published_payload->title->ar','like','%'.$term.'%')->orWhere('published_payload->summary->en','like','%'.$term.'%')->orWhere('published_payload->summary->ar','like','%'.$term.'%'));}
+  return response()->json($q->paginate(24)->through(fn(ContentEntry $entry)=>$entry->publicPayload()));
  }
  public function inquiry(Request $r){
   $d=$r->validate(['idempotency_key'=>'required|uuid','type'=>['required',Rule::in(['cargo','private','business','general'])],'name'=>'required|string|max:160','email'=>'required|email:rfc|max:254','phone'=>'required|string|max:40','company'=>'nullable|string|max:160','country'=>'nullable|string|max:120','origin'=>'nullable|string|max:160','destination'=>'nullable|string|max:160','departure_date'=>'nullable|date|after_or_equal:today','requirements'=>'required|string|max:4000','locale'=>'required|in:en,ar','consent'=>'accepted','website'=>'nullable|max:0']);

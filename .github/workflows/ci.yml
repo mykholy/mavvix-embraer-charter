@@ -20,6 +20,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: PHP syntax checks
+        run: find apps/api -type f -name '*.php' -not -name '*.blade.php' -print0 | xargs -0 -n 1 php -l
       - name: Install backend
         working-directory: apps/api
         run: |

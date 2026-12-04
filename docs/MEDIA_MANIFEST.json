@@ -1,16 +1,33 @@
 [
   {
     "path": "apps/web/public/brand/logo.svg",
-    "type": "original vector mark",
-    "status": "provisional",
-    "usage": "header",
-    "source": "authored SVG, not manufacturer logo"
+    "type": "original SVG mark",
+    "status": "provisional"
+  },
+  {
+    "path": "apps/web/public/brand/logo-horizontal.svg",
+    "type": "original SVG lockup",
+    "status": "provisional"
+  },
+  {
+    "path": "apps/web/public/brand/logo-white.svg",
+    "type": "original SVG lockup",
+    "status": "provisional"
+  },
+  {
+    "path": "apps/web/public/brand/favicon.svg",
+    "type": "original SVG mark",
+    "status": "provisional"
   },
   {
     "path": "apps/web/public/brand/flight-lines.svg",
-    "type": "original decorative vector illustration",
-    "status": "provisional",
-    "usage": "hero",
-    "source": "authored SVG, not photograph"
+    "type": "decorative artwork",
+    "status": "provisional"
+  },
+  {
+    "path": "apps/web/public/brand/cargo-hero.webp",
+    "type": "AI-generated conceptual aviation photograph",
+    "status": "generated outside repository; binary transfer pending",
+    "note": "Not a photograph of actual company aircraft or operations."
   }
 ]
