@@ -1,0 +1,11 @@
+export type Locale='en'|'ar';
+export type Localized=Partial<Record<Locale,string>>;
+export type Entry={id:number;kind:string;slug:string;title:Localized;summary:Localized;sections?:{type:string;title:Localized;body:Localized}[];seo?:Partial<Record<Locale,{title?:string;description?:string}>>;image?:string;featured:boolean};
+export type Site={settings:Record<string,Record<string,string>>;launch:boolean};
+export const apiUrl=()=> (process.env.API_URL||'http://127.0.0.1:8000').replace(/\/$/,'');
+export const local=(v:Localized|undefined,l:Locale)=>v?.[l]||'';
+export async function get<T>(path:string):Promise<T|null>{const res=await fetch(apiUrl()+'/api/v1'+path,{cache:'no-store',signal:AbortSignal.timeout(10000)});if(res.status===404)return null;if(!res.ok)throw new Error('Content service unavailable');return res.json();}
+export async function entries(kind:string,q=''){return (await get<{data:Entry[]}>('/content/'+kind+(q?'?q='+encodeURIComponent(q):'')))?.data||[];}
+export async function entry(kind:string,slug:string){return get<Entry>('/content/'+kind+'/'+encodeURIComponent(slug));}
+export async function site(){const s=await get<Site>('/site');if(!s)throw new Error('Site configuration unavailable');return s;}
+export function media(path?:string){if(!path)return undefined;if(path.startsWith('/brand/'))return path;if(!/^[a-zA-Z0-9_./-]+$/.test(path)||path.includes('..')||path.startsWith('/'))return undefined;return '/media/'+path;}

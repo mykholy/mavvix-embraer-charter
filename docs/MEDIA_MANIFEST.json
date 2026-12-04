@@ -1,0 +1,16 @@
+[
+  {
+    "path": "apps/web/public/brand/logo.svg",
+    "type": "original vector mark",
+    "status": "provisional",
+    "usage": "header",
+    "source": "authored SVG, not manufacturer logo"
+  },
+  {
+    "path": "apps/web/public/brand/flight-lines.svg",
+    "type": "original decorative vector illustration",
+    "status": "provisional",
+    "usage": "hero",
+    "source": "authored SVG, not photograph"
+  }
+]

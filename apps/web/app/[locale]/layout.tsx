@@ -1,0 +1,17 @@
+import type { ReactNode,CSSProperties } from 'react';
+import { notFound } from 'next/navigation';
+import Link from 'next/link';
+import { site,media,type Locale } from '../../lib/api';
+import { Header } from '../../components/Header';
+import '../globals.css';
+export const dynamic='force-dynamic';
+export default async function Layout({children,params}:{children:ReactNode;params:Promise<{locale:string}>}){
+ const {locale}=await params;if(locale!=='en'&&locale!=='ar')notFound();
+ const l=locale as Locale, ar=l==='ar', data=await site(),s=data.settings||{}, brand=s.brand||{},a=s.appearance||{},contact=s.contact||{};
+ const color=(k:string,f:string)=>/^#[0-9a-f]{6}$/i.test(a[k]||'')?a[k]:f;
+ const style={'--navy':color('primary','#071426'),'--blue':color('secondary','#102D4B'),'--accent':color('accent','#2785C4'),'--gold':color('gold','#C8A66A'),'--paper':color('background','#F5F7FA'),'--ink':color('text','#071426')} as CSSProperties;
+ const name=brand.name||'Embraer Charter';
+ return <html lang={l} dir={ar?'rtl':'ltr'}><body style={style}><a className="skip" href="#main">{ar?'انتقل للمحتوى':'Skip to content'}</a>
+ <Header locale={l} brand={name} logo={media(brand.logo)||'/brand/logo.svg'} contact={contact} nav={s.navigation||{}}/>
+ <main id="main">{children}</main><footer><div className="wrap footergrid"><div><div className="wordmark">{name}</div><p>{ar?'استفسارات تأجير الطائرات للأسواق الدولية.':'International aircraft charter inquiries.'}</p><small>{ar?'تخضع جميع الطلبات للتوافر والموافقات التشغيلية.':'All inquiries are subject to availability and operational approvals.'}</small></div><div><h3>{ar?'استكشف':'Explore'}</h3>{[['services',ar?'الخدمات':'Services'],['aircraft',ar?'الطائرات':'Aircraft'],['about',ar?'عن الشركة':'About'],['contact',ar?'التواصل':'Contact']].map(([p,t])=><Link key={p} href={'/'+l+'/'+p}>{t}</Link>)}</div><div><h3>{ar?'استفسارات التأجير':'Charter inquiries'}</h3><Link className="button gold" href={'/'+l+'/quote'}>{ar?'اطلب عرض سعر':'Request a quote'}</Link>{contact.email&&<a href={'mailto:'+contact.email}>{contact.email}</a>}<Link href={'/'+l+'/privacy'}>{ar?'الخصوصية':'Privacy'}</Link></div></div><div className="wrap footnote">© {new Date().getFullYear()} {name}. <span>Developed by Mavvix Software</span></div></footer></body></html>
+}
