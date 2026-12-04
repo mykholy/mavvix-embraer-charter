@@ -18,3 +18,6 @@ The expanded browser suite validates real form submission, desktop/mobile public
 
 ## Expanded run 47372927558
 Backend, build, application startup, complete inquiry submission and admin sign-in passed. Browser suite: 6 passed, 2 failed on horizontal overflow at /ar/contact. The form honeypot was positioned 10,000px offscreen using a physical left offset, which can expand the RTL scrolling area. Replaced it with a clipped 1px element inside a positioned form; added shrink-safe grid tracks and diagnostic overflow assertions. A new run is required to confirm the fix. Previous screenshots: https://github.com/mykholy/mavvix-embraer-charter/actions/runs/47372927558/artifacts/15861286569
+
+## Verified responsive repair
+Run 47383233898 passed all 8 browser tests, 6 backend tests / 23 assertions, build and typecheck. PR #2 merged at 50a9b8bedbbc8fa410d25b17b478c90b4064dc99; run 47383751832 passed on main. New homepage editing and production preview smoke tests require their own CI result.

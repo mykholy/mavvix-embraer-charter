@@ -3,6 +3,7 @@ import { test, expect } from '@playwright/test';
 test('English and Arabic homepage, navigation and inquiry form',async({page})=>{
   await page.goto('/en');
   await expect(page.getByRole('heading',{level:1})).toContainText('Worldwide aircraft charter');
+  await expect(page.getByRole('heading',{name:'Charter solutions',exact:true})).toBeVisible();
   await page.goto('/ar');
   await expect(page.locator('html')).toHaveAttribute('dir','rtl');
   await page.goto('/en/quote');
