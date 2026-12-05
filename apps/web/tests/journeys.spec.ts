@@ -40,7 +40,7 @@ test('public pages and responsive captures',async({page},info)=>{
         return {width,scroll:document.documentElement.scrollWidth,offenders:Array.from(document.querySelectorAll('body *')).map(el=>({el,rect:el.getBoundingClientRect()})).filter(({rect})=>rect.width>0&&(rect.right>width+2||rect.left< -2)).slice(0,12).map(({el,rect})=>({tag:el.tagName,cls:el.getAttribute('class'),left:Math.round(rect.left),right:Math.round(rect.right)}))};
       });
       expect(overflow.scroll,'Horizontal overflow at '+locale+route+' '+JSON.stringify(overflow)).toBeLessThanOrEqual(overflow.width+2);
-      if(['','/aircraft','/quote','/contact'].includes(route)){
+      if(['','/aircraft','/quote','/contact','/services','/insights','/about'].includes(route)){
         await page.screenshot({path:info.outputPath(locale+'-'+(route.slice(1)||'home')+'.png'),fullPage:true,animations:'disabled'});
       }
     }
@@ -57,6 +57,7 @@ test('staff can sign in and open admin dashboard',async({page},info)=>{
   await page.getByRole('button',{name:/sign in/i}).click();
   await expect(page).toHaveURL(/\/admin\/?$/,{timeout:20000});
   await expect(page.getByText('Dashboard',{exact:true}).first()).toBeVisible();
+  await expect(page.getByText('Total inquiries',{exact:true})).toBeVisible({timeout:15000});
   await page.screenshot({path:info.outputPath('admin.png'),fullPage:true,animations:'disabled'});
   const libraryResponse=await page.goto(api+'/admin/media-assets');
   expect(libraryResponse?.status(),'Media library HTTP status').toBe(200);
@@ -118,4 +119,17 @@ test('managed hero slider navigation in both languages',async({page})=>{
  await page.getByRole('button',{name:'الشريحة التالية',exact:true}).click();
  await expect(page.getByRole('heading',{level:1})).toContainText('طيران خاص وفق احتياجات رحلتك');
  await expect(page.locator('.hero-count')).toContainText('02 / 02');
+});
+
+test('homepage editorial previews are concise and link to full directories',async({page})=>{
+ for(const locale of ['en','ar']){
+  await page.goto('/'+locale);
+  await expect(page.locator('.block-articles .entry')).toHaveCount(3);
+  await expect(page.locator('.block-industries .entry')).toHaveCount(4);
+  await expect(page.locator('.block-faq details')).toHaveCount(6);
+  await expect(page.locator('.block-articles .directory-link')).toHaveAttribute('href','/'+locale+'/insights');
+  await expect(page.locator('.block-faq .directory-link')).toHaveAttribute('href','/'+locale+'/faq');
+  await page.locator('.block-articles .directory-link').click();
+  await expect(page.locator('.cards-insights .entry')).toHaveCount(12);
+ }
 });
