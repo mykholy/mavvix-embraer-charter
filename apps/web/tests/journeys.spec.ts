@@ -66,8 +66,11 @@ test('staff can sign in and open admin dashboard',async({page},info)=>{
   await page.getByRole('link',{name:'Add image',exact:true}).click();
   await expect(page).toHaveURL(/\/admin\/media-assets\/create\/?$/);
   await expect(page.getByRole('heading',{name:'Add image',exact:true})).toBeVisible();
-  await expect(page.getByText('Public marketing image',{exact:true})).toBeVisible();
-  await expect(page.locator('input[type=file]')).toBeAttached();
+  const uploadLabel=page.locator('label').filter({hasText:/Public marketing image/i});
+  await expect(uploadLabel.first()).toBeVisible();
+  await expect(page.locator('input[type=file]').first()).toBeAttached();
+  await expect(page.getByLabel(/^Name(?:\s*\*)?$/i)).toBeVisible();
+  await expect(page.getByRole('button',{name:'Create',exact:true})).toBeVisible();
   await page.screenshot({path:info.outputPath('media-create.png'),fullPage:true,animations:'disabled'});
 });
 
