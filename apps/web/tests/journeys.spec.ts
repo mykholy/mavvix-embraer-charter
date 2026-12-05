@@ -66,10 +66,12 @@ test('staff can sign in and open admin dashboard',async({page},info)=>{
   await page.getByRole('link',{name:'Add image',exact:true}).click();
   await expect(page).toHaveURL(/\/admin\/media-assets\/create\/?$/);
   await expect(page.getByRole('heading',{name:'Add image',exact:true})).toBeVisible();
-  const uploadLabel=page.locator('label').filter({hasText:/Public marketing image/i});
-  await expect(uploadLabel.first()).toBeVisible();
+  const uploadGroup=page.getByRole('group',{name:/^Public marketing image(?: \(required\))?$/i});
+  await expect(uploadGroup).toBeVisible();
+  await expect(uploadGroup.getByRole('button',{name:/Public marketing image/i})).toBeAttached();
   await expect(page.locator('input[type=file]').first()).toBeAttached();
-  await expect(page.getByLabel(/^Name(?:\s*\*)?$/i)).toBeVisible();
+  await expect(page.getByRole('textbox',{name:'Name',exact:true})).toBeVisible();
+  await expect(page.getByRole('textbox',{name:'Source / license / provenance',exact:true})).toBeVisible();
   await expect(page.getByRole('button',{name:'Create',exact:true})).toBeVisible();
   await page.screenshot({path:info.outputPath('media-create.png'),fullPage:true,animations:'disabled'});
 });
