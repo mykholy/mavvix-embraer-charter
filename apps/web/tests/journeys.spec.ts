@@ -90,3 +90,16 @@ test('editorial inventory and floating inquiry action',async({page})=>{
  await expect(page.locator('.regions span')).toHaveCount(6);
  await expect(page.locator('.floating-contact a')).toHaveAttribute('href','/en/quote');
 });
+
+test('managed hero slider navigation in both languages',async({page})=>{
+ await page.goto('/en');
+ await page.getByRole('button',{name:'Next slide',exact:true}).click();
+ await expect(page.getByRole('heading',{level:1})).toContainText('Private aviation');
+ await expect(page.getByRole('link',{name:'Discuss your journey'})).toHaveAttribute('href','/en/quote?type=private');
+ await page.getByRole('button',{name:'Previous slide',exact:true}).click();
+ await expect(page.getByRole('heading',{level:1})).toContainText('Worldwide aircraft charter');
+ await page.goto('/ar');
+ await page.getByRole('button',{name:'الشريحة التالية',exact:true}).click();
+ await expect(page.getByRole('heading',{level:1})).toContainText('طيران خاص وفق احتياجات رحلتك');
+ await expect(page.locator('.hero-count')).toContainText('02 / 02');
+});

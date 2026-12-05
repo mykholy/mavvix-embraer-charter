@@ -5,6 +5,7 @@ import type { Metadata } from 'next';
 import { entries,entry,entryPage,site,local,media,type Locale } from '../../../lib/api';
 import { EntryCards,Sections,Process,Coverage,Responsibility } from '../../../components/Content';
 import { InquiryForm } from '../../../components/InquiryForm';
+import { HeroSlider,type Slide } from '../../../components/HeroSlider';
 type Props={params:Promise<{locale:string;slug?:string[]}>;searchParams:Promise<Record<string,string|undefined>>};
 const lists:Record<string,string>={services:'service',aircraft:'aircraft',industries:'industry',insights:'article',faq:'faq'};
 const base=()=>process.env.PUBLIC_SITE_URL||'http://localhost:3000';
@@ -14,9 +15,22 @@ return {title:title+' | '+(brand.name||'Embraer Charter'),icons:{icon:favicon},d
 export default async function Page({params,searchParams}:Props){const {locale,slug=[]}=await params;if(locale!=='en'&&locale!=='ar')notFound();const l=locale as Locale,ar=l==='ar',t=(en:string,a:string)=>ar?a:en,query=await searchParams,p=slug[0]||'home';
  const quote='/'+l+'/quote';
  if(slug.length>2)notFound();
- if(p==='home'&&slug.length===0){const home=await entry('page','home');if(!home)notFound();const customHero=media(home.image);const hero=customHero||'/brand/cargo-hero.avif';
- return <><section className="hero"><div className={'hero-visual'+(!customHero?' conceptual':'')} aria-hidden="true"><img src={hero} alt="" fetchPriority="high" width={1200} height={614}/></div><div className="hero-shade" aria-hidden="true"/><div className="wrap herogrid"><div><span className="eyebrow goldtext">{t('CARGO CHARTER / EXECUTIVE AVIATION','الشحن الجوي / طيران رجال الأعمال')}</span><h1>{local(home.title,l)}<span>.</span></h1><p>{local(home.summary,l)}</p><div className="actions"><Link className="button gold" href={quote}>{t('Request a charter quote','اطلب عرض تأجير')}<ArrowUpRight/></Link><Link className="button ghost" href={'/'+l+'/aircraft'}>{t('Explore aircraft types','استكشف أنواع الطائرات')}</Link></div></div><div className="heronote"><span>{t('INTERNATIONAL','دولي')}</span><div className="hairline"/><p>{t('Aircraft charter, tailored to your requirements.','حلول تأجير الطائرات وفق متطلباتك.')}</p></div></div>{!customHero&&<small className="hero-credit">{t('AI-generated illustration · Not an actual company aircraft','صورة توضيحية مولدة بالذكاء الاصطناعي · ليست طائرة مملوكة للشركة')}</small>}</section>
- <Sections item={home} locale={l}/></>}
+ if(p==='home'&&slug.length===0){
+ const [home,config]=await Promise.all([entry('page','home'),site()]);if(!home)notFound();
+ const hero=config.hero;
+ const route=(key:string|undefined,fallback:string)=>({quote:quote,cargo:quote+'?type=cargo',private:quote+'?type=private',aircraft:'/'+l+'/aircraft',services:'/'+l+'/services',contact:'/'+l+'/contact'} as Record<string,string>)[key||'']||fallback;
+ const read=(en?:string,a?:string)=>ar?a:en;
+ const settings=(hero?.slides||[]).filter(s=>s.enabled!==false).slice(0,8);
+ const slides:Slide[]=(settings.length?settings:[{use_home:true}]).map(s=>{
+ const useHome=s.use_home===true;
+ const own=media(s.image)||(useHome?media(home.image):undefined);
+ const image=own||(useHome?'/brand/cargo-hero.avif':'/brand/flight-lines.svg');
+ const title=(useHome?local(home.title,l):read(s.title_en,s.title_ar))||local(home.title,l);
+ const summary=(useHome?local(home.summary,l):read(s.summary_en,s.summary_ar))||local(home.summary,l);
+ return {title,summary,eyebrow:read(s.eyebrow_en,s.eyebrow_ar)||t('CARGO CHARTER / EXECUTIVE AVIATION','الشحن الجوي / طيران رجال الأعمال'),image,mobileImage:media(s.mobile_image),credit:!own&&useHome?t('AI-generated illustration · Not an actual company aircraft','صورة توضيحية مولدة بالذكاء الاصطناعي · ليست طائرة مملوكة للشركة'):!own||s.illustrative!==false?t('Illustrative visual · Not an actual company aircraft','صورة توضيحية · ليست طائرة مملوكة للشركة'):'',mirror:!own&&useHome,overlay:Math.min(95,Math.max(65,Number(s.overlay)||85)),primaryLabel:read(s.primary_en,s.primary_ar)||t('Request a charter quote','اطلب عرض تأجير'),primaryHref:route(s.primary_route,quote),secondaryLabel:read(s.secondary_en,s.secondary_ar)||t('Explore aircraft types','استكشف أنواع الطائرات'),secondaryHref:route(s.secondary_route,'/'+l+'/aircraft')};
+ });
+ return <><HeroSlider key={l} slides={slides} locale={l} autoplay={hero?.autoplay===true} interval={Math.min(20,Math.max(5,Number(hero?.interval)||7))}/><Sections item={home} locale={l}/></>}
+
 
  if(p==='quote'&&slug.length===1)return <><div className="pagehero"><div className="wrap"><span className="eyebrow">{t('CHARTER INQUIRY','استفسار التأجير')}</span><h1>{t('Request a quote','طلب عرض سعر')}</h1><p>{t('Share your requirements for review. No reservation is created by this form.','شارك متطلباتك للمراجعة. لا ينشئ هذا النموذج حجزاً مؤكداً.')}</p></div></div><section className="section"><div className="wrap narrow"><InquiryForm locale={l} initialType={query.type} aircraft={query.aircraft}/></div></section></>;
  if(lists[p]&&slug.length===1){const pageNumber=Math.min(1000,Math.max(1,Number.parseInt(String(query.page||'1'),10)||1));const search=String(query.q||'').slice(0,100);const result=await entryPage(lists[p],search,pageNumber);const items=result.data;const pageLink=(n:number)=>'?'+new URLSearchParams({q:search,page:String(n)}).toString();const title=({services:t('Charter services','خدمات التأجير'),aircraft:t('Aircraft directory','دليل الطائرات'),industries:t('Industries','القطاعات'),insights:t('Aviation insights','رؤى الطيران'),faq:t('Frequently asked questions','الأسئلة الشائعة')} as Record<string,string>)[p];return <><div className="pagehero"><div className="wrap"><span className="eyebrow">{t('EXPLORE','استكشف')}</span><h1>{title}</h1></div></div><section className="section"><div className="wrap"><form className="search" method="get"><label>{t('Search','بحث')}<input name="q" defaultValue={search} maxLength={100}/></label><button className="button primary">{t('Search','بحث')}</button></form>{items.length?p==='faq'?items.map(x=><details key={x.id}><summary>{local(x.title,l)}</summary><p>{local(x.summary,l)}</p></details>):<EntryCards items={items} locale={l} route={p}/>:<p>{t('No published entries found.','لا توجد نتائج منشورة.')}</p>}{result.last_page>1&&<nav className="pagination" aria-label={t('Pagination','صفحات النتائج')}>{pageNumber>1&&<Link className="button outline" href={pageLink(pageNumber-1)}>{t('Previous','السابق')}</Link>}<span>{result.current_page} / {result.last_page}</span>{pageNumber<result.last_page&&<Link className="button outline" href={pageLink(pageNumber+1)}>{t('Next','التالي')}</Link>}</nav>}</div></section></>}

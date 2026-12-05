@@ -8,3 +8,6 @@ Inquiries can be assigned, updated, and followed up according to roles. Authoriz
 
 ## Homepage layout
 The hero title, summary and image are managed by the Home content entry. Eleven seeded body sections can be reordered, disabled, duplicated and edited. The quick inquiry links, editorial, service directory, aircraft directory, coverage, process, industries, articles, responsibility, FAQs and final CTA are rendered from the published section list. Some operational labels, navigation destinations and process step text are still fixed. For existing installations, rerun HomepageSeeder only after reviewing the current layout; the seeder skips non-default layouts and drafts.
+
+## Managed hero slider
+Open Site Settings > hero to add, reorder, duplicate, disable or customize up to eight slides. Each slide has bilingual text, CTA labels, approved internal route choices, desktop/mobile image uploads and overlay intensity. The Home-derived slide uses the existing Home title, summary and image. Autoplay is off by default; if enabled it pauses on hover, keyboard focus and reduced-motion preference. When all slides are disabled, a single Home-derived fallback remains. The second seeded slide uses existing decorative SVG artwork, not a new private jet photograph. Hero settings take effect directly, not through the content revision workflow.

@@ -1,7 +1,8 @@
 export type Locale='en'|'ar';
 export type Localized=Partial<Record<Locale,string>>;
 export type Entry={id:number;kind:string;slug:string;title:Localized;summary:Localized;sections?:{type:string;title:Localized;body:Localized;rich_body?:Localized;cta?:Localized;image?:string;theme?:string;enabled?:boolean;width?:string;visibility?:string}[];seo?:Partial<Record<Locale,{title?:string;description?:string}>>;image?:string;featured:boolean};
-export type Site={settings:Record<string,Record<string,string>>;launch:boolean};
+export type HeroSlideConfig={enabled?:boolean;use_home?:boolean;title_en?:string;title_ar?:string;summary_en?:string;summary_ar?:string;eyebrow_en?:string;eyebrow_ar?:string;image?:string;mobile_image?:string;illustrative?:boolean;overlay?:number;primary_en?:string;primary_ar?:string;primary_route?:string;secondary_en?:string;secondary_ar?:string;secondary_route?:string};
+export type Site={settings:Record<string,Record<string,string>>;hero?:{autoplay?:boolean;interval?:number;slides?:HeroSlideConfig[]}|null;launch:boolean};
 export const apiUrl=()=> (process.env.API_URL||'http://127.0.0.1:8000').replace(/\/$/,'');
 export const local=(v:Localized|undefined,l:Locale)=>v?.[l]||'';
 export function internalHeaders():Record<string,string>{const token=process.env.CHARTER_INTERNAL_API_TOKEN;return token?{'X-Charter-Internal-Token':token}:{};}
