@@ -30,7 +30,6 @@ jobs:
       APP_ENV: testing
       DB_CONNECTION: mysql
       DB_HOST: 127.0.0.1
-      DB_PORT: ${{ job.services.mysql.ports[3306] }}
       DB_DATABASE: charter_ci
       DB_USERNAME: charter_ci
       DB_PASSWORD: ci-database-fixture-only
@@ -49,6 +48,10 @@ jobs:
           extensions: mbstring, intl, pdo_mysql, dom, fileinfo, gd, zip
           coverage: none
           tools: composer:v2
+      - name: Configure assigned MySQL port
+        env:
+          MYSQL_PORT: ${{ job.services.mysql.ports[3306] }}
+        run: echo "DB_PORT=$MYSQL_PORT" >> "$GITHUB_ENV"
       - name: Install API dependencies
         run: |
           mkdir -p bootstrap/cache storage/framework/{cache/data,sessions,views} storage/logs storage/app/{public,private}
