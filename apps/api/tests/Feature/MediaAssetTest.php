@@ -30,16 +30,21 @@ class MediaAssetTest extends TestCase{
   $this->assertFalse(Gate::forUser($agent)->allows('viewAny',MediaAsset::class));
   $this->assertTrue(Gate::forUser($manager)->allows('create',MediaAsset::class));
  }
- public function test_media_admin_routes_render_and_enforce_permissions():void{
+ public function test_admin_media_pages_render():void{
   $admin=User::create(['name'=>'Admin fixture','email'=>'media-admin@example.com','password'=>'fixture-password-only','role'=>'super_admin']);
-  $manager=User::create(['name'=>'Manager fixture','email'=>'media-editor@example.com','password'=>'fixture-password-only','role'=>'content_manager']);
-  $viewer=User::create(['name'=>'Viewer fixture','email'=>'media-viewer@example.com','password'=>'fixture-password-only','role'=>'viewer']);
-  $agent=User::create(['name'=>'Sales fixture','email'=>'media-sales@example.com','password'=>'fixture-password-only','role'=>'sales_agent']);
   $this->actingAs($admin)->get('/admin/media-assets')->assertOk()->assertSee('Media Library');
   $this->get('/admin/media-assets/create')->assertOk()->assertSee('Public marketing image');
-  $this->actingAs($manager)->get('/admin/media-assets/create')->assertOk();
-  $this->actingAs($viewer)->get('/admin/media-assets')->assertOk();
-  $this->get('/admin/media-assets/create')->assertForbidden();
-  $this->actingAs($agent)->get('/admin/media-assets')->assertForbidden();
  }
+ #[\PHPUnit\Framework\Attributes\DataProvider('mediaRoleCases')]
+ public function test_media_route_permissions(string $role,string $path,int $status):void{
+  $staff=User::create(['name'=>'Role fixture','email'=>'media-role@example.com','password'=>'fixture-password-only','role'=>$role]);
+  $this->actingAs($staff)->get($path)->assertStatus($status);
+ }
+ public static function mediaRoleCases():array{return [
+  'content manager can create'=>['content_manager','/admin/media-assets/create',200],
+  'viewer can list'=>['viewer','/admin/media-assets',200],
+  'viewer cannot create'=>['viewer','/admin/media-assets/create',403],
+  'sales agent cannot list'=>['sales_agent','/admin/media-assets',403],
+  'sales agent cannot create'=>['sales_agent','/admin/media-assets/create',403]
+ ];}
 }
