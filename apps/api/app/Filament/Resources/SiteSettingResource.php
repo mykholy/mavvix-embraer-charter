@@ -1,6 +1,7 @@
 <?php
 namespace App\Filament\Resources;
 use App\Models\SiteSetting;
+use App\Filament\Support\MediaPicker;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Tables\Table;
@@ -26,6 +27,7 @@ class SiteSettingResource extends Resource{
   TextInput::make('eyebrow_en')->maxLength(100),TextInput::make('eyebrow_ar')->maxLength(100),
   FileUpload::make('image')->label('Desktop image')->image()->disk('public')->directory('content')->acceptedFileTypes(['image/jpeg','image/png','image/webp','image/avif'])->maxSize(5120),
   FileUpload::make('mobile_image')->label('Mobile image (optional)')->image()->disk('public')->directory('content')->acceptedFileTypes(['image/jpeg','image/png','image/webp','image/avif'])->maxSize(5120),
+  MediaPicker::make('library_image','Desktop library image'),MediaPicker::make('library_mobile_image','Mobile library image'),
   Toggle::make('illustrative')->label('Images are illustrative, not company aircraft')->default(true),
   TextInput::make('overlay')->label('Dark overlay intensity (%)')->integer()->minValue(65)->maxValue(95)->default(85),
   TextInput::make('primary_en')->maxLength(60),TextInput::make('primary_ar')->maxLength(60),

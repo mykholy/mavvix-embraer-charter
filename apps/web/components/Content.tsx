@@ -1,13 +1,13 @@
 import Link from 'next/link';
 import {safeRich} from '../lib/safe-rich';
 import { ArrowUpRight,Plane,Package,Globe2,ShieldCheck,BriefcaseBusiness } from 'lucide-react';
-import { local,media,entries,type Entry,type Locale } from '../lib/api';
-export function EntryCards({items,locale,route}:{items:Entry[];locale:Locale;route:string}){return <div className="cards">{items.map((item,i)=><article className="entry" key={item.id}>{item.image?<img src={media(item.image)} alt={local(item.title,locale)} loading="lazy"/>:<div className={'cardart art'+(i%3)} aria-hidden="true">{item.kind==='aircraft'?<Plane size={48}/>:i%2?<BriefcaseBusiness size={48}/>:<Package size={48}/>}</div>}<div className="entrybody"><span className="eyebrow">{String(i+1).padStart(2,'0')} / {locale==='ar'?'استكشف':'EXPLORE'}</span><h3>{local(item.title,locale)}</h3><p>{local(item.summary,locale)}</p><Link href={'/'+locale+'/'+route+'/'+item.slug}>{locale==='ar'?'المزيد':'Discover more'}<ArrowUpRight size={16}/></Link></div></article>)}</div>}
+import { local,media,entryImage,entries,type Entry,type Locale } from '../lib/api';
+export function EntryCards({items,locale,route}:{items:Entry[];locale:Locale;route:string}){return <div className="cards">{items.map((item,i)=><article className="entry" key={item.id}>{entryImage(item)?<img src={entryImage(item)} alt={local(item.title,locale)} loading="lazy"/>:<div className={'cardart art'+(i%3)} aria-hidden="true">{item.kind==='aircraft'?<Plane size={48}/>:i%2?<BriefcaseBusiness size={48}/>:<Package size={48}/>}</div>}<div className="entrybody"><span className="eyebrow">{String(i+1).padStart(2,'0')} / {locale==='ar'?'استكشف':'EXPLORE'}</span><h3>{local(item.title,locale)}</h3><p>{local(item.summary,locale)}</p><Link href={'/'+locale+'/'+route+'/'+item.slug}>{locale==='ar'?'المزيد':'Discover more'}<ArrowUpRight size={16}/></Link></div></article>)}</div>}
 export async function Sections({item,locale}:{item:Entry;locale:Locale}){
  const blocks=await Promise.all((item.sections||[]).filter(s=>s.enabled!==false).map(async(s,i)=>{
  const kind:Record<string,string>={services:'service',aircraft:'aircraft',industries:'industry',articles:'article',faq:'faq'};
  const items=kind[s.type]?await entries(kind[s.type]):[];
- const title=local(s.title,locale),body=local(s.body,locale),rich=safeRich(local(s.rich_body,locale)),image=media(s.image);
+ const title=local(s.title,locale),body=local(s.body,locale),rich=safeRich(local(s.rich_body,locale)),image=entryImage(s);
  const theme=s.theme==='dark'?'dark':s.theme==='soft'?'soft':'';
  const vis=s.visibility==='mobile'?' mobile-only':s.visibility==='desktop'?' desktop-only':'';
  return <div key={i} className={vis.trim()}>

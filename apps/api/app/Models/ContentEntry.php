@@ -3,9 +3,9 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
 class ContentEntry extends Model {
- protected $fillable=['kind','slug','title','summary','sections','seo','metadata','image','status','featured','sort_order'];
+ protected $fillable=['kind','slug','title','summary','sections','seo','metadata','image','library_image','status','featured','sort_order'];
  protected $hidden=['published_payload','metadata'];
- private const PUBLIC_FIELDS=['kind','slug','title','summary','sections','seo','image','featured','sort_order'];
+ private const PUBLIC_FIELDS=['kind','slug','title','summary','sections','seo','image','library_image','featured','sort_order'];
  public function revisions(){return $this->hasMany(ContentRevision::class);}
  protected static function booted():void {
  static::saving(function(self $entry){

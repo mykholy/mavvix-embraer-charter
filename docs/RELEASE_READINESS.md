@@ -21,3 +21,9 @@ No client preview URL has been provisioned. No real customer fixtures, fake flee
 
 ## 2026-12-05 hero candidate
 PR #7 merged after 12 PHPUnit tests / 48 assertions and 14 browser tests passed (run 47535292036). The new candidate introduces a configurable bilingual hero carousel with image uploads, internal CTAs, ordering, motion preferences and non-destructive settings seed. CI pending. No additional photographs are integrated by this change; live deployment, full media library, visual inspection and remaining administrative scope remain open.
+
+## Central media candidate
+PR #8 merged after 13 backend tests / 52 assertions and 16 browser tests passed (run 47535950389). This candidate adds a searchable image library with metadata, provenance, duplicate detection, reusable image selections in pages, sections and hero settings, and protection against deletion of referenced assets (all deletes blocked). CI pending. Advanced media processing, imports, additional photography and live hosting remain outstanding.
+
+## Media library QA correction
+Run 47561536989 passed backend, build and protected production preview, but 14 of 16 browser cases passed. Both admin cases reached the library navigation and timed out waiting for the exact heading `Media assets`. This patch explicitly defines the route and page title, checks HTTP status and navigates through the Add image action, and adds HTTP tests for administrator, content manager, viewer and sales agent access. Revalidation required before merge. No test removed or skipped.

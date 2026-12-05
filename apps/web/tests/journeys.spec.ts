@@ -58,6 +58,22 @@ test('staff can sign in and open admin dashboard',async({page},info)=>{
   await expect(page).toHaveURL(/\/admin\/?$/,{timeout:20000});
   await expect(page.getByText('Dashboard',{exact:true}).first()).toBeVisible();
   await page.screenshot({path:info.outputPath('admin.png'),fullPage:true,animations:'disabled'});
+  const libraryResponse=await page.goto(api+'/admin/media-assets');
+  expect(libraryResponse?.status(),'Media library HTTP status').toBe(200);
+  await expect(page).toHaveURL(/\/admin\/media-assets\/?$/);
+  await expect(page.getByRole('heading',{name:'Media Library',exact:true})).toBeVisible();
+  await page.screenshot({path:info.outputPath('media-library.png'),fullPage:true,animations:'disabled'});
+  await page.getByRole('link',{name:'Add image',exact:true}).click();
+  await expect(page).toHaveURL(/\/admin\/media-assets\/create\/?$/);
+  await expect(page.getByRole('heading',{name:'Add image',exact:true})).toBeVisible();
+  const uploadGroup=page.getByRole('group',{name:/^Public marketing image(?: \(required\))?$/i});
+  await expect(uploadGroup).toBeVisible();
+  await expect(uploadGroup.getByRole('button',{name:/Public marketing image/i})).toBeAttached();
+  await expect(page.locator('input[type=file]').first()).toBeAttached();
+  await expect(page.getByRole('textbox',{name:'Name',exact:true})).toBeVisible();
+  await expect(page.getByRole('textbox',{name:'Source / license / provenance',exact:true})).toBeVisible();
+  await expect(page.getByRole('button',{name:'Create',exact:true})).toBeVisible();
+  await page.screenshot({path:info.outputPath('media-create.png'),fullPage:true,animations:'disabled'});
 });
 
 test('localized hero image and typography load',async({page})=>{
