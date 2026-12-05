@@ -71,3 +71,12 @@ test('localized hero image and typography load',async({page})=>{
   expect(fonts).toContain(locale==='ar'?'IBM Plex Sans Arabic':'Manrope Variable');
  }
 });
+
+test('internal service content and contextual inquiry types',async({page})=>{
+ await page.goto('/en/services/private-jet');
+ await expect(page.getByRole('heading',{name:'Personalized travel inquiries'})).toBeVisible();
+ await expect(page.locator('.formcard select')).toHaveValue('private');
+ await page.goto('/ar/aircraft/il-76');
+ await expect(page.getByRole('heading',{name:'مرجع دليل الطائرات'})).toBeVisible();
+ await expect(page.locator('.formcard select')).toHaveValue('cargo');
+});

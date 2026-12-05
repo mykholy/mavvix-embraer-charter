@@ -13,7 +13,8 @@ class PublicController {
   return response()->json(['settings'=>SiteSetting::whereIn('key',['brand','navigation','contact','appearance'])->pluck('value','key'),'launch'=>config('charter.public_launch')]);
  }
  public function content(Request $r,string $kind,?string $slug=null){
-  $q=ContentEntry::where('published_payload->kind',$kind)->whereNotNull('published_at')->orderBy('id');
+  $sort=DB::connection()->getDriverName()==='sqlite'?"CAST(json_extract(published_payload, '$.sort_order') AS INTEGER) ASC":"CAST(JSON_UNQUOTE(JSON_EXTRACT(published_payload, '$.sort_order')) AS SIGNED) ASC";
+  $q=ContentEntry::where('published_payload->kind',$kind)->whereNotNull('published_at')->orderByRaw($sort)->orderBy('id');
   if($slug)return response()->json($q->where('published_payload->slug',$slug)->firstOrFail()->publicPayload());
   $r->validate(['q'=>'nullable|string|max:100','page'=>'nullable|integer|min:1|max:1000']);
   if($r->filled('q')){$term=$r->string('q')->toString();$q->where(fn($query)=>$query->where('published_payload->title->en','like','%'.$term.'%')->orWhere('published_payload->title->ar','like','%'.$term.'%')->orWhere('published_payload->summary->en','like','%'.$term.'%')->orWhere('published_payload->summary->ar','like','%'.$term.'%'));}
