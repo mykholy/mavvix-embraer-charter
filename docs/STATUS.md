@@ -15,3 +15,6 @@ Added quotation management, PDF export, editorial content, configurable section 
 
 ## Verified baseline
 The 2026-12-04 CI run 47372222475 is green (six PHPUnit tests, 23 assertions, two browser tests, successful Next.js build and type checking). PR #1 merged. Remaining scope and production verification gaps above still apply. Expanded browser QA is in a separate PR. Actual company aircraft ownership, trademarks, licenses, contact data and live deployment remain unverified.
+
+## Visual release candidate
+The first generated aviation hero is now stored in the repository as a 1200px AVIF and used by the homepage by default. The original 1752px source remains outside the repository. Typography uses self-hosted Fontsource assets for Manrope, Inter and IBM Plex Sans Arabic. A browser test validates the actual image decoding and configured fonts. Other photographic assets, complete visual QA, remaining CMS modules and deployment are not complete.

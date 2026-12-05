@@ -3,6 +3,11 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { site,media,type Locale } from '../../lib/api';
 import { Header } from '../../components/Header';
+import '@fontsource-variable/manrope';
+import '@fontsource-variable/inter';
+import '@fontsource/ibm-plex-sans-arabic/400.css';
+import '@fontsource/ibm-plex-sans-arabic/600.css';
+import '@fontsource/ibm-plex-sans-arabic/700.css';
 import '../globals.css';
 export const dynamic='force-dynamic';
 export default async function Layout({children,params}:{children:ReactNode;params:Promise<{locale:string}>}){

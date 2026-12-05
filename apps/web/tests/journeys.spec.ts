@@ -59,3 +59,15 @@ test('staff can sign in and open admin dashboard',async({page},info)=>{
   await expect(page.getByText('Dashboard',{exact:true}).first()).toBeVisible();
   await page.screenshot({path:info.outputPath('admin.png'),fullPage:true,animations:'disabled'});
 });
+
+test('localized hero image and typography load',async({page})=>{
+ for(const locale of ['en','ar']){
+  await page.goto('/'+locale);
+  const hero=page.locator('.hero-visual img');
+  await expect(hero).toHaveAttribute('src','/brand/cargo-hero.avif');
+  await expect.poll(()=>hero.evaluate((img:HTMLImageElement)=>img.complete?img.naturalWidth:0)).toBe(1200);
+  await expect(page.locator('.hero-credit')).toBeVisible();
+  const fonts=await page.evaluate(async()=>{await document.fonts.ready;return getComputedStyle(document.querySelector('h1')!).fontFamily;});
+  expect(fonts).toContain(locale==='ar'?'IBM Plex Sans Arabic':'Manrope Variable');
+ }
+});
