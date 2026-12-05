@@ -28,6 +28,7 @@ class DatabaseSeeder extends Seeder {
   ];
   foreach($entries as [$kind,$slug,$en,$ar,$sen,$sar])ContentEntry::firstOrCreate(['kind'=>$kind,'slug'=>$slug],['title'=>['en'=>$en,'ar'=>$ar],'summary'=>['en'=>$sen,'ar'=>$sar],'status'=>'published','featured'=>in_array($kind,['service','aircraft']),'sections'=>[]]);
   $this->call(EditorialSeeder::class);
+  $this->call(ExtendedEditorialSeeder::class);
   $this->call(HomepageSeeder::class);
   $this->call(DetailContentSeeder::class);
  }

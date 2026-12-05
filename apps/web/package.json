@@ -15,13 +15,15 @@
     "lucide-react": "^0.468.0",
     "@fontsource-variable/manrope": "^5.0.0",
     "@fontsource-variable/inter": "^5.0.0",
-    "@fontsource/ibm-plex-sans-arabic": "^5.0.0"
+    "@fontsource/ibm-plex-sans-arabic": "^5.0.0",
+    "sanitize-html": "^2.17.0"
   },
   "devDependencies": {
     "typescript": "^5.9.0",
     "@types/node": "^22.0.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
-    "@playwright/test": "^1.51.0"
+    "@playwright/test": "^1.51.0",
+    "@types/sanitize-html": "^2.16.0"
   }
 }

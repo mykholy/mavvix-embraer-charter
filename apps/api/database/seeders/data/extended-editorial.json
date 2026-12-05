@@ -1,0 +1,504 @@
+[
+  {
+    "kind": "article",
+    "slug": "commercial-inquiry",
+    "title": {
+      "en": "Preparing a commercial charter inquiry",
+      "ar": "إعداد استفسار تأجير تجاري"
+    },
+    "summary": {
+      "en": "A clear description of the business requirement helps establish what needs to be reviewed.",
+      "ar": "يساعد الوصف الواضح للاحتياج التجاري في تحديد ما يلزم مراجعته."
+    },
+    "sections": [
+      {
+        "type": "text",
+        "title": {
+          "en": "Start with the commercial objective",
+          "ar": "ابدأ بالهدف التجاري"
+        },
+        "body": {
+          "en": "Explain the general civilian business purpose and preferred schedule. At the initial stage, communicate only information necessary to understand the request.",
+          "ar": "وضح الغرض التجاري المدني العام والجدول الزمني المفضل. في المرحلة الأولى، شارك فقط المعلومات اللازمة لفهم الطلب."
+        },
+        "enabled": true,
+        "width": "narrow",
+        "theme": "light"
+      },
+      {
+        "type": "text",
+        "title": {
+          "en": "Keep the next steps clear",
+          "ar": "حدد الخطوات التالية"
+        },
+        "body": {
+          "en": "An inquiry is a starting point for discussion. Any quotation or operational arrangement requires separate assessment and confirmation.",
+          "ar": "الاستفسار نقطة بداية للنقاش. يتطلب أي عرض سعر أو ترتيب تشغيلي تقييماً وتأكيداً منفصلين."
+        },
+        "enabled": true,
+        "width": "narrow",
+        "theme": "light"
+      }
+    ]
+  },
+  {
+    "kind": "article",
+    "slug": "executive-travel",
+    "title": {
+      "en": "Organizing executive travel inquiries",
+      "ar": "تنظيم استفسارات سفر رجال الأعمال"
+    },
+    "summary": {
+      "en": "A business travel request can be structured around the organization’s preferred itinerary.",
+      "ar": "يمكن تنظيم طلب سفر الأعمال وفق برنامج الرحلة المفضل لدى المؤسسة."
+    },
+    "sections": [
+      {
+        "type": "text",
+        "title": {
+          "en": "Coordinate preferences",
+          "ar": "نسق التفضيلات"
+        },
+        "body": {
+          "en": "Agree internally on preferred dates and general passenger requirements before contacting the charter team. Avoid sharing confidential staff documents in the initial form.",
+          "ar": "اتفق داخلياً على التواريخ المفضلة ومتطلبات الركاب العامة قبل التواصل مع فريق التأجير. تجنب مشاركة وثائق الموظفين السرية في النموذج الأولي."
+        },
+        "enabled": true,
+        "width": "narrow",
+        "theme": "light"
+      },
+      {
+        "type": "text",
+        "title": {
+          "en": "Review before committing",
+          "ar": "راجع قبل الالتزام"
+        },
+        "body": {
+          "en": "When an offer is provided, review its scope and conditions with the responsible parties before making any commitment.",
+          "ar": "عند تقديم عرض، راجع نطاقه وشروطه مع الأطراف المسؤولة قبل الالتزام."
+        },
+        "enabled": true,
+        "width": "narrow",
+        "theme": "light"
+      }
+    ]
+  },
+  {
+    "kind": "article",
+    "slug": "flexible-dates",
+    "title": {
+      "en": "Communicating flexible travel dates",
+      "ar": "توضيح مرونة تواريخ السفر"
+    },
+    "summary": {
+      "en": "Clear timing preferences make an inquiry easier to understand.",
+      "ar": "تسهل تفضيلات التوقيت الواضحة فهم الاستفسار."
+    },
+    "sections": [
+      {
+        "type": "text",
+        "title": {
+          "en": "Distinguish preferred and flexible dates",
+          "ar": "ميز بين التواريخ المفضلة والمرنة"
+        },
+        "body": {
+          "en": "Indicate your preferred date and explain whether alternatives could be considered. Do not interpret a preferred date as an agreed departure.",
+          "ar": "حدد تاريخك المفضل ووضح إمكانية النظر في البدائل. لا تعتبر التاريخ المفضل موعد مغادرة متفقاً عليه."
+        },
+        "enabled": true,
+        "width": "narrow",
+        "theme": "light"
+      },
+      {
+        "type": "text",
+        "title": {
+          "en": "Confirm changes in writing",
+          "ar": "أكد التغييرات كتابةً"
+        },
+        "body": {
+          "en": "If requirements change after submission, refer to the existing inquiry reference and communicate the updated preferences.",
+          "ar": "إذا تغيرت المتطلبات بعد الإرسال، استخدم الرقم المرجعي للاستفسار الحالي وأبلغ بالتفضيلات المحدثة."
+        },
+        "enabled": true,
+        "width": "narrow",
+        "theme": "light"
+      }
+    ]
+  },
+  {
+    "kind": "article",
+    "slug": "international-communication",
+    "title": {
+      "en": "Communicating across international markets",
+      "ar": "التواصل عبر الأسواق الدولية"
+    },
+    "summary": {
+      "en": "A consistent inquiry reference and clear contact information support cross-border communication.",
+      "ar": "يدعم الرقم المرجعي الموحد وبيانات التواصل الواضحة التواصل عبر الحدود."
+    },
+    "sections": [
+      {
+        "type": "text",
+        "title": {
+          "en": "Choose a communication language",
+          "ar": "اختر لغة التواصل"
+        },
+        "body": {
+          "en": "The website is available in English and Arabic. Submit your request in the language that best communicates your needs.",
+          "ar": "يتوفر الموقع بالإنجليزية والعربية. قدم طلبك باللغة التي توضح احتياجاتك بصورة أفضل."
+        },
+        "enabled": true,
+        "width": "narrow",
+        "theme": "light"
+      },
+      {
+        "type": "text",
+        "title": {
+          "en": "Distinguish inquiries from coverage",
+          "ar": "ميز بين الاستفسارات والتغطية"
+        },
+        "body": {
+          "en": "Welcoming international inquiries does not establish operational approval for a particular route or location.",
+          "ar": "لا يعني استقبال الاستفسارات الدولية وجود موافقة تشغيلية لمسار أو موقع محدد."
+        },
+        "enabled": true,
+        "width": "narrow",
+        "theme": "light"
+      }
+    ]
+  },
+  {
+    "kind": "article",
+    "slug": "inquiry-reference",
+    "title": {
+      "en": "Using your charter inquiry reference",
+      "ar": "استخدام الرقم المرجعي لاستفسار التأجير"
+    },
+    "summary": {
+      "en": "The reference identifies a submitted request without establishing a confirmed booking.",
+      "ar": "يحدد الرقم المرجعي الطلب المرسل دون إثبات حجز مؤكد."
+    },
+    "sections": [
+      {
+        "type": "text",
+        "title": {
+          "en": "Keep the reference",
+          "ar": "احتفظ بالرقم المرجعي"
+        },
+        "body": {
+          "en": "Save the reference shown when the form is successfully submitted. Use it to identify the original request during later communication.",
+          "ar": "احتفظ بالرقم المرجعي الذي يظهر عند نجاح إرسال النموذج. استخدمه لتحديد الطلب الأصلي أثناء التواصل اللاحق."
+        },
+        "enabled": true,
+        "width": "narrow",
+        "theme": "light"
+      },
+      {
+        "type": "text",
+        "title": {
+          "en": "Update rather than duplicate",
+          "ar": "حدّث الطلب بدلاً من تكراره"
+        },
+        "body": {
+          "en": "If you need to clarify a submitted request, mention its reference. A repeated submission is not a substitute for a confirmed response.",
+          "ar": "إذا احتجت إلى توضيح طلب مرسل، اذكر رقمه المرجعي. لا يعد تكرار الإرسال بديلاً عن رد مؤكد."
+        },
+        "enabled": true,
+        "width": "narrow",
+        "theme": "light"
+      }
+    ]
+  },
+  {
+    "kind": "article",
+    "slug": "responsible-aviation",
+    "title": {
+      "en": "Understanding responsible aviation communication",
+      "ar": "فهم التواصل المسؤول في مجال الطيران"
+    },
+    "summary": {
+      "en": "Clear communication distinguishes commercial interest from confirmed operational arrangements.",
+      "ar": "يميز التواصل الواضح بين الاهتمام التجاري والترتيبات التشغيلية المؤكدة."
+    },
+    "sections": [
+      {
+        "type": "text",
+        "title": {
+          "en": "Verify the responsible party",
+          "ar": "تحقق من الطرف المسؤول"
+        },
+        "body": {
+          "en": "Before relying on any arrangement, establish the identity and responsibilities of the relevant contracting and operating parties.",
+          "ar": "قبل الاعتماد على أي ترتيب، تحقق من هوية ومسؤوليات الأطراف التعاقدية والتشغيلية المعنية."
+        },
+        "enabled": true,
+        "width": "narrow",
+        "theme": "light"
+      },
+      {
+        "type": "text",
+        "title": {
+          "en": "Keep claims proportionate",
+          "ar": "التزم بالمعلومات المؤكدة"
+        },
+        "body": {
+          "en": "Aircraft listings and marketing illustrations should not be interpreted as proof of ownership, certification or availability.",
+          "ar": "لا ينبغي تفسير قوائم الطائرات والصور التسويقية التوضيحية باعتبارها إثباتاً للملكية أو الشهادات أو التوافر."
+        },
+        "enabled": true,
+        "width": "narrow",
+        "theme": "light"
+      }
+    ]
+  },
+  {
+    "kind": "article",
+    "slug": "reviewing-quotation-conditions",
+    "title": {
+      "en": "Reviewing quotation conditions",
+      "ar": "مراجعة شروط عرض السعر"
+    },
+    "summary": {
+      "en": "A quotation should be understood in the context of its stated scope and conditions.",
+      "ar": "ينبغي فهم عرض السعر في إطار نطاقه وشروطه المذكورة."
+    },
+    "sections": [
+      {
+        "type": "text",
+        "title": {
+          "en": "Identify the scope",
+          "ar": "حدد النطاق"
+        },
+        "body": {
+          "en": "Review the description of what the quotation covers, its currency and validity period. Ask for clarification of any unspecified items.",
+          "ar": "راجع وصف ما يشمله العرض وعملته ومدة صلاحيته. اطلب توضيح أي بنود غير محددة."
+        },
+        "enabled": true,
+        "width": "narrow",
+        "theme": "light"
+      },
+      {
+        "type": "text",
+        "title": {
+          "en": "Separate quotation and agreement",
+          "ar": "افصل بين العرض والاتفاق"
+        },
+        "body": {
+          "en": "A quotation does not automatically establish a confirmed aircraft reservation. Review the applicable terms and any separate agreement before commitment.",
+          "ar": "لا ينشئ عرض السعر تلقائياً حجز طائرة مؤكداً. راجع الشروط وأي اتفاق منفصل قبل الالتزام."
+        },
+        "enabled": true,
+        "width": "narrow",
+        "theme": "light"
+      }
+    ]
+  },
+  {
+    "kind": "faq",
+    "slug": "edit-request",
+    "title": {
+      "en": "Can I clarify an inquiry after submitting it?",
+      "ar": "هل يمكن توضيح الاستفسار بعد إرساله؟"
+    },
+    "summary": {
+      "en": "Keep your reference and use it in subsequent communications about the request.",
+      "ar": "احتفظ بالرقم المرجعي واستخدمه في التواصل اللاحق بشأن الطلب."
+    },
+    "sections": []
+  },
+  {
+    "kind": "faq",
+    "slug": "flexibility",
+    "title": {
+      "en": "Can I indicate flexible dates?",
+      "ar": "هل يمكن توضيح مرونة التواريخ؟"
+    },
+    "summary": {
+      "en": "Yes. Explain any flexibility in the requirements field.",
+      "ar": "نعم، وضح أي مرونة في حقل المتطلبات."
+    },
+    "sections": []
+  },
+  {
+    "kind": "faq",
+    "slug": "company-details",
+    "title": {
+      "en": "Can I submit on behalf of a company?",
+      "ar": "هل يمكنني تقديم طلب باسم شركة؟"
+    },
+    "summary": {
+      "en": "Yes. The inquiry form includes an optional company field.",
+      "ar": "نعم، يتضمن النموذج حقلاً اختيارياً لاسم الشركة."
+    },
+    "sections": []
+  },
+  {
+    "kind": "faq",
+    "slug": "aircraft-variant",
+    "title": {
+      "en": "Are specific aircraft variants confirmed?",
+      "ar": "هل تم تأكيد الطرازات الفرعية للطائرات؟"
+    },
+    "summary": {
+      "en": "No. Specific variants require separate verification.",
+      "ar": "لا، تحتاج الطرازات الفرعية إلى تحقق منفصل."
+    },
+    "sections": []
+  },
+  {
+    "kind": "faq",
+    "slug": "technical-specs",
+    "title": {
+      "en": "Why are aircraft specifications not listed?",
+      "ar": "لماذا لا تعرض المواصفات الفنية للطائرات؟"
+    },
+    "summary": {
+      "en": "The exact variants have not been confirmed. Unverified specifications are not published.",
+      "ar": "لم يتم تأكيد الطرازات الفرعية المحددة، ولا تنشر مواصفات غير مؤكدة."
+    },
+    "sections": []
+  },
+  {
+    "kind": "faq",
+    "slug": "quote-currency",
+    "title": {
+      "en": "Where can I find the quotation currency?",
+      "ar": "أين أجد عملة عرض السعر؟"
+    },
+    "summary": {
+      "en": "Any issued quotation should identify its currency and total.",
+      "ar": "ينبغي أن يحدد أي عرض سعر صادر عملته وإجماليه."
+    },
+    "sections": []
+  },
+  {
+    "kind": "faq",
+    "slug": "illustrative-images",
+    "title": {
+      "en": "Do images represent an owned fleet?",
+      "ar": "هل تمثل الصور أسطولاً مملوكاً؟"
+    },
+    "summary": {
+      "en": "Illustrative marketing images do not establish fleet ownership or actual operations.",
+      "ar": "لا تثبت الصور التسويقية التوضيحية ملكية الأسطول أو العمليات الفعلية."
+    },
+    "sections": []
+  },
+  {
+    "kind": "faq",
+    "slug": "contact-info",
+    "title": {
+      "en": "What contact information is required?",
+      "ar": "ما بيانات التواصل المطلوبة؟"
+    },
+    "summary": {
+      "en": "The form requests a name, email and telephone number for follow-up.",
+      "ar": "يطلب النموذج الاسم والبريد الإلكتروني ورقم الهاتف للمتابعة."
+    },
+    "sections": []
+  },
+  {
+    "kind": "faq",
+    "slug": "general-question",
+    "title": {
+      "en": "Can I ask a general question?",
+      "ar": "هل يمكنني طرح استفسار عام؟"
+    },
+    "summary": {
+      "en": "Yes. Select the general inquiry type in the form.",
+      "ar": "نعم، اختر نوع الاستفسار العام في النموذج."
+    },
+    "sections": []
+  },
+  {
+    "kind": "faq",
+    "slug": "operating-approvals",
+    "title": {
+      "en": "Does an inquiry establish operational approval?",
+      "ar": "هل يثبت الاستفسار وجود موافقة تشغيلية؟"
+    },
+    "summary": {
+      "en": "No. Any required approvals must be established independently.",
+      "ar": "لا، يجب التحقق من أي موافقات مطلوبة بصورة مستقلة."
+    },
+    "sections": []
+  },
+  {
+    "kind": "region",
+    "slug": "europe",
+    "title": {
+      "en": "Europe",
+      "ar": "أوروبا"
+    },
+    "summary": {
+      "en": "Target inquiry market only; not a verified operational destination.",
+      "ar": "سوق مستهدف للاستفسارات فقط، وليس وجهة تشغيلية مؤكدة."
+    },
+    "sections": []
+  },
+  {
+    "kind": "region",
+    "slug": "middle-east",
+    "title": {
+      "en": "Middle East",
+      "ar": "الشرق الأوسط"
+    },
+    "summary": {
+      "en": "Target inquiry market only; not a verified operational destination.",
+      "ar": "سوق مستهدف للاستفسارات فقط، وليس وجهة تشغيلية مؤكدة."
+    },
+    "sections": []
+  },
+  {
+    "kind": "region",
+    "slug": "africa",
+    "title": {
+      "en": "Africa",
+      "ar": "أفريقيا"
+    },
+    "summary": {
+      "en": "Target inquiry market only; not a verified operational destination.",
+      "ar": "سوق مستهدف للاستفسارات فقط، وليس وجهة تشغيلية مؤكدة."
+    },
+    "sections": []
+  },
+  {
+    "kind": "region",
+    "slug": "asia-pacific",
+    "title": {
+      "en": "Asia-Pacific",
+      "ar": "آسيا والمحيط الهادئ"
+    },
+    "summary": {
+      "en": "Target inquiry market only; not a verified operational destination.",
+      "ar": "سوق مستهدف للاستفسارات فقط، وليس وجهة تشغيلية مؤكدة."
+    },
+    "sections": []
+  },
+  {
+    "kind": "region",
+    "slug": "north-america",
+    "title": {
+      "en": "North America",
+      "ar": "أمريكا الشمالية"
+    },
+    "summary": {
+      "en": "Target inquiry market only; not a verified operational destination.",
+      "ar": "سوق مستهدف للاستفسارات فقط، وليس وجهة تشغيلية مؤكدة."
+    },
+    "sections": []
+  },
+  {
+    "kind": "region",
+    "slug": "latin-america",
+    "title": {
+      "en": "Latin America",
+      "ar": "أمريكا اللاتينية"
+    },
+    "summary": {
+      "en": "Target inquiry market only; not a verified operational destination.",
+      "ar": "سوق مستهدف للاستفسارات فقط، وليس وجهة تشغيلية مؤكدة."
+    },
+    "sections": []
+  }
+]

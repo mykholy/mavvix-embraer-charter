@@ -80,3 +80,13 @@ test('internal service content and contextual inquiry types',async({page})=>{
  await expect(page.getByRole('heading',{name:'مرجع دليل الطائرات'})).toBeVisible();
  await expect(page.locator('.formcard select')).toHaveValue('cargo');
 });
+
+test('editorial inventory and floating inquiry action',async({page})=>{
+ await page.goto('/en/insights');
+ await expect(page.getByRole('heading',{name:'Preparing a commercial charter inquiry'})).toBeVisible();
+ await page.goto('/ar/faq');
+ await expect(page.getByText('هل يمكن توضيح الاستفسار بعد إرساله؟',{exact:true})).toBeVisible();
+ await page.goto('/en');
+ await expect(page.locator('.regions span')).toHaveCount(6);
+ await expect(page.locator('.floating-contact a')).toHaveAttribute('href','/en/quote');
+});
