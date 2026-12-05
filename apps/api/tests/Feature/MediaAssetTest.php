@@ -30,4 +30,16 @@ class MediaAssetTest extends TestCase{
   $this->assertFalse(Gate::forUser($agent)->allows('viewAny',MediaAsset::class));
   $this->assertTrue(Gate::forUser($manager)->allows('create',MediaAsset::class));
  }
+ public function test_media_admin_routes_render_and_enforce_permissions():void{
+  $admin=User::create(['name'=>'Admin fixture','email'=>'media-admin@example.com','password'=>'fixture-password-only','role'=>'super_admin']);
+  $manager=User::create(['name'=>'Manager fixture','email'=>'media-editor@example.com','password'=>'fixture-password-only','role'=>'content_manager']);
+  $viewer=User::create(['name'=>'Viewer fixture','email'=>'media-viewer@example.com','password'=>'fixture-password-only','role'=>'viewer']);
+  $agent=User::create(['name'=>'Sales fixture','email'=>'media-sales@example.com','password'=>'fixture-password-only','role'=>'sales_agent']);
+  $this->actingAs($admin)->get('/admin/media-assets')->assertOk()->assertSee('Media Library');
+  $this->get('/admin/media-assets/create')->assertOk()->assertSee('Public marketing image');
+  $this->actingAs($manager)->get('/admin/media-assets/create')->assertOk();
+  $this->actingAs($viewer)->get('/admin/media-assets')->assertOk();
+  $this->get('/admin/media-assets/create')->assertForbidden();
+  $this->actingAs($agent)->get('/admin/media-assets')->assertForbidden();
+ }
 }

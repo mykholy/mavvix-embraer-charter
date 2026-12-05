@@ -9,6 +9,9 @@ use Filament\Tables\Columns\{ImageColumn,TextColumn};
 use Filament\Actions\EditAction;
 class MediaAssetResource extends Resource{
  protected static ?string $model=MediaAsset::class;
+ protected static ?string $slug='media-assets';
+ protected static ?string $modelLabel='Media asset';
+ protected static ?string $pluralModelLabel='Media Library';
  public static function form(Schema $schema):Schema{return $schema->components([
   FileUpload::make('path')->label('Public marketing image')->disk('public')->directory('content/library')->image()->acceptedFileTypes(['image/jpeg','image/png','image/webp','image/avif'])->maxSize(5120)->required()->disabled(fn(?MediaAsset $record)=>$record!==null),
   TextInput::make('name')->required()->maxLength(160),
