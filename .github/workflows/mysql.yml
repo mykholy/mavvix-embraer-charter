@@ -1,0 +1,63 @@
+name: MySQL integration
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, 'feat/**']
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  mysql:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: ci-root-fixture-only
+          MYSQL_DATABASE: charter_ci
+          MYSQL_USER: charter_ci
+          MYSQL_PASSWORD: ci-database-fixture-only
+        ports:
+          - 3306/tcp
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 --silent"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=12
+    env:
+      APP_ENV: testing
+      DB_CONNECTION: mysql
+      DB_HOST: 127.0.0.1
+      DB_PORT: ${{ job.services.mysql.ports[3306] }}
+      DB_DATABASE: charter_ci
+      DB_USERNAME: charter_ci
+      DB_PASSWORD: ci-database-fixture-only
+      CI_EXPECT_DB_DRIVER: mysql
+      CACHE_STORE: array
+      SESSION_DRIVER: array
+      MAIL_MAILER: array
+    defaults:
+      run:
+        working-directory: apps/api
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring, intl, pdo_mysql, dom, fileinfo, gd, zip
+          coverage: none
+          tools: composer:v2
+      - name: Install API dependencies
+        run: |
+          mkdir -p bootstrap/cache storage/framework/{cache/data,sessions,views} storage/logs storage/app/{public,private}
+          cp .env.example .env
+          composer install --no-interaction --prefer-dist
+          php artisan key:generate
+      - name: Verify disposable database and apply seeders
+        run: |
+          php artisan tinker --execute='throw_unless(\Illuminate\Support\Facades\DB::connection()->getDriverName() === "mysql" && \Illuminate\Support\Facades\DB::connection()->getDatabaseName() === "charter_ci", new \RuntimeException("Unexpected test database")); dump(\Illuminate\Support\Facades\DB::selectOne("SELECT VERSION() AS version"));'
+          php artisan migrate --seed --force
+      - name: Run backend suite on MySQL
+        run: vendor/bin/phpunit
