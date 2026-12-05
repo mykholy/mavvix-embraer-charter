@@ -58,6 +58,10 @@ test('staff can sign in and open admin dashboard',async({page},info)=>{
   await expect(page).toHaveURL(/\/admin\/?$/,{timeout:20000});
   await expect(page.getByText('Dashboard',{exact:true}).first()).toBeVisible();
   await page.screenshot({path:info.outputPath('admin.png'),fullPage:true,animations:'disabled'});
+  await page.goto(api+'/admin/media-assets');
+  await expect(page.getByRole('heading',{name:'Media assets',exact:true})).toBeVisible();
+  await page.goto(api+'/admin/media-assets/create');
+  await expect(page.getByText('Public marketing image',{exact:true})).toBeVisible();
 });
 
 test('localized hero image and typography load',async({page})=>{
