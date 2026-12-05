@@ -18,3 +18,6 @@ The 2026-12-04 CI run 47372222475 is green (six PHPUnit tests, 23 assertions, tw
 
 ## Visual release candidate
 The first generated aviation hero is now stored in the repository as a 1200px AVIF and used by the homepage by default. The original 1752px source remains outside the repository. Typography uses self-hosted Fontsource assets for Manrope, Inter and IBM Plex Sans Arabic. A browser test validates the actual image decoding and configured fonts. Other photographic assets, complete visual QA, remaining CMS modules and deployment are not complete.
+
+## Detail content release candidate
+PR #4 passed 7 backend tests / 28 assertions, 10 browser tests, build and protected production preview, then merged as eeafae47c806d366cafbaf1d3573f8ee24f340cb. The new detail-content candidate adds editable substantive sections to 11 existing pages, contextual inquiry defaults, published-order directory sorting and pagination. No company operational facts beyond the client-provided scope are added. Full photography coverage, final visual inspection, remaining admin features and remote deployment are outstanding.
