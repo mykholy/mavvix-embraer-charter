@@ -18,3 +18,6 @@ New candidate: 12 bilingual articles, 20 FAQs, six editable target-market region
 - Confirm legal entity, trademark clearance, role in aviation operations, actual contact details, approved legal pages and aircraft information. Keep indexing and public launch disabled until approved.
 
 No client preview URL has been provisioned. No real customer fixtures, fake fleet ownership, or invented operational figures.
+
+## 2026-12-05 hero candidate
+PR #7 merged after 12 PHPUnit tests / 48 assertions and 14 browser tests passed (run 47535292036). The new candidate introduces a configurable bilingual hero carousel with image uploads, internal CTAs, ordering, motion preferences and non-destructive settings seed. CI pending. No additional photographs are integrated by this change; live deployment, full media library, visual inspection and remaining administrative scope remain open.

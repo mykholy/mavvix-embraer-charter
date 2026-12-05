@@ -30,6 +30,7 @@ class DatabaseSeeder extends Seeder {
   $this->call(EditorialSeeder::class);
   $this->call(ExtendedEditorialSeeder::class);
   $this->call(HomepageSeeder::class);
+  $this->call(HeroSeeder::class);
   $this->call(DetailContentSeeder::class);
  }
 }

@@ -4,15 +4,35 @@ use App\Models\SiteSetting;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Tables\Table;
-use Filament\Forms\Components\{TextInput,Textarea,FileUpload,ColorPicker};
+use Filament\Forms\Components\{TextInput,Textarea,FileUpload,ColorPicker,Repeater,Toggle,Select};
 use Filament\Tables\Columns\TextColumn;
 use Filament\Actions\EditAction;
 class SiteSettingResource extends Resource{
  protected static ?string $model=SiteSetting::class;
  public static function form(Schema $schema):Schema{
  $is=fn($key)=>fn(?SiteSetting $record)=>$record?->key===$key;
+ $routes=['quote'=>'General quote','cargo'=>'Cargo quote','private'=>'Private quote','aircraft'=>'Aircraft directory','services'=>'Services','contact'=>'Contact'];
  return $schema->components([
  TextInput::make('key')->disabled(),
+ Toggle::make('value.autoplay')->label('Autoplay (off by default)')->visible($is('hero')),
+ TextInput::make('value.interval')->label('Slide interval in seconds')->integer()->minValue(5)->maxValue(20)->required()->visible($is('hero')),
+ Repeater::make('value.slides')->label('Homepage hero slides')->schema([
+  Toggle::make('enabled')->default(true),
+  Toggle::make('use_home')->label('Use Home page title, summary and image')->default(false),
+  TextInput::make('title_en')->label('English title')->maxLength(120),
+  TextInput::make('title_ar')->label('Arabic title')->maxLength(120),
+  Textarea::make('summary_en')->label('English description')->maxLength(350),
+  Textarea::make('summary_ar')->label('Arabic description')->maxLength(350),
+  TextInput::make('eyebrow_en')->maxLength(100),TextInput::make('eyebrow_ar')->maxLength(100),
+  FileUpload::make('image')->label('Desktop image')->image()->disk('public')->directory('content')->acceptedFileTypes(['image/jpeg','image/png','image/webp','image/avif'])->maxSize(5120),
+  FileUpload::make('mobile_image')->label('Mobile image (optional)')->image()->disk('public')->directory('content')->acceptedFileTypes(['image/jpeg','image/png','image/webp','image/avif'])->maxSize(5120),
+  Toggle::make('illustrative')->label('Images are illustrative, not company aircraft')->default(true),
+  TextInput::make('overlay')->label('Dark overlay intensity (%)')->integer()->minValue(65)->maxValue(95)->default(85),
+  TextInput::make('primary_en')->maxLength(60),TextInput::make('primary_ar')->maxLength(60),
+  Select::make('primary_route')->options($routes)->default('quote'),
+  TextInput::make('secondary_en')->maxLength(60),TextInput::make('secondary_ar')->maxLength(60),
+  Select::make('secondary_route')->options($routes)->default('aircraft')
+ ])->reorderable()->cloneable()->maxItems(8)->columnSpanFull()->visible($is('hero')),
  TextInput::make('value.name')->label('Company name')->required()->maxLength(100)->visible($is('brand')),
  TextInput::make('value.tagline_en')->label('English tagline')->maxLength(250)->visible($is('brand')),
  TextInput::make('value.tagline_ar')->label('Arabic tagline')->maxLength(250)->visible($is('brand')),
