@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Mail;
 use Illuminate\Validation\Rule;
 class PublicController {
  public function site(){
-  return response()->json(['settings'=>SiteSetting::whereIn('key',['brand','navigation','contact','appearance'])->pluck('value','key'),'hero'=>SiteSetting::where('key','hero')->first()?->value,'launch'=>config('charter.public_launch')]);
+  return response()->json(['settings'=>SiteSetting::whereIn('key',['brand','navigation','contact','appearance'])->pluck('value','key'),'hero'=>SiteSetting::where('key','hero')->first()?->value,'chrome'=>SiteSetting::where('key','chrome')->first()?->value,'launch'=>config('charter.public_launch')]);
  }
  public function content(Request $r,string $kind,?string $slug=null){
   $sort=DB::connection()->getDriverName()==='sqlite'?"CAST(json_extract(published_payload, '$.sort_order') AS INTEGER) ASC":"CAST(JSON_UNQUOTE(JSON_EXTRACT(published_payload, '$.sort_order')) AS SIGNED) ASC";

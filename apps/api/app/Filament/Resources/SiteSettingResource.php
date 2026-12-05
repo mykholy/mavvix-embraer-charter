@@ -8,13 +8,24 @@ use Filament\Tables\Table;
 use Filament\Forms\Components\{TextInput,Textarea,FileUpload,ColorPicker,Repeater,Toggle,Select};
 use Filament\Tables\Columns\TextColumn;
 use Filament\Actions\EditAction;
+use Illuminate\Database\Eloquent\Builder;
 class SiteSettingResource extends Resource{
  protected static ?string $model=SiteSetting::class;
  public static function form(Schema $schema):Schema{
  $is=fn($key)=>fn(?SiteSetting $record)=>$record?->key===$key;
  $routes=['quote'=>'General quote','cargo'=>'Cargo quote','private'=>'Private quote','aircraft'=>'Aircraft directory','services'=>'Services','contact'=>'Contact'];
+ $menuRoutes=['home'=>'Home','services'=>'Services','aircraft'=>'Aircraft','about'=>'About','industries'=>'Industries','insights'=>'Insights','coverage'=>'International markets','how-charter-works'=>'How it works','contact'=>'Contact','faq'=>'FAQ','privacy'=>'Privacy','quote'=>'Quote'];
+ $menu=fn($key,$label)=>Repeater::make('value.'.$key)->label($label)->schema([
+  Select::make('route')->options($menuRoutes)->required(),
+  TextInput::make('label_en')->maxLength(60),TextInput::make('label_ar')->maxLength(60),
+  Toggle::make('enabled')->default(true)
+ ])->reorderable()->maxItems(12)->columnSpanFull()->visible($is('chrome'));
  return $schema->components([
  TextInput::make('key')->disabled(),
+ ...array_map(fn($key)=>Toggle::make('value.'.$key)->default(true)->visible($is('chrome')),['topbar','sticky_header','header_quote','floating_contact','footer_quote']),
+ ...array_map(fn($key)=>TextInput::make('value.'.$key)->maxLength(160)->visible($is('chrome')),['topbar_en','topbar_ar','brand_subtitle_en','brand_subtitle_ar','quote_en','quote_ar','footer_title_en','footer_title_ar','contact_title_en','contact_title_ar']),
+ $menu('header_links','Header navigation'),$menu('footer_links','Footer navigation'),
+ ...array_map(fn($key)=>TextInput::make('value.'.$key)->url()->maxLength(500)->visible($is('chrome')),['facebook_url','instagram_url','linkedin_url']),
  Toggle::make('value.autoplay')->label('Autoplay (off by default)')->visible($is('hero')),
  TextInput::make('value.interval')->label('Slide interval in seconds')->integer()->minValue(5)->maxValue(20)->required()->visible($is('hero')),
  Repeater::make('value.slides')->label('Homepage hero slides')->schema([
@@ -50,6 +61,7 @@ class SiteSettingResource extends Resource{
  ...array_map(fn($key)=>TextInput::make('value.'.$key)->maxLength(80)->visible($is('navigation')),['home','home_ar','services','services_ar','aircraft','aircraft_ar','about','about_ar','insights','insights_ar','contact','contact_ar'])
  ]);
  }
+ public static function getEloquentQuery():Builder{return parent::getEloquentQuery()->whereIn('key',['brand','appearance','contact','navigation','hero','chrome']);}
  public static function table(Table $table):Table{return $table->columns([TextColumn::make('key')->searchable(),TextColumn::make('updated_at')->dateTime()])->recordActions([EditAction::make()]);}
  public static function getPages():array{return ['index'=>SiteSettingResource\Pages\ListRecords::route('/'),'edit'=>SiteSettingResource\Pages\EditRecord::route('/{record}/edit')];}
 }
