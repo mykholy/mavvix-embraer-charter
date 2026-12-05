@@ -133,3 +133,20 @@ test('homepage editorial previews are concise and link to full directories',asyn
   await expect(page.locator('.cards-insights .entry')).toHaveCount(12);
  }
 });
+
+test('private aviation imagery and managed navigation',async({page})=>{
+ for(const locale of ['en','ar']){
+  await page.goto('/'+locale);
+  await page.getByRole('button',{name:locale==='ar'?'الشريحة التالية':'Next slide',exact:true}).click();
+  const photo=page.locator('.hero-visual img');
+  await expect(photo).toHaveAttribute('src','/brand/private-jet.avif');
+  await expect.poll(()=>photo.evaluate((img:HTMLImageElement)=>img.complete?img.naturalWidth:0)).toBe(1000);
+  await expect(page.locator('.hero-credit')).toBeVisible();
+  await expect(page.locator('footer a[href="/'+locale+'/faq"]')).toBeVisible();
+  await page.goto('/'+locale+'/services/private-jet');
+  const detail=page.locator('.imagebanner img');
+  await expect(detail).toHaveAttribute('src','/brand/private-jet.avif');
+  await expect.poll(()=>detail.evaluate((img:HTMLImageElement)=>img.complete?img.naturalWidth:0)).toBe(1000);
+  await expect(page.locator('.imagebanner .photo-disclosure')).toBeVisible();
+ }
+});

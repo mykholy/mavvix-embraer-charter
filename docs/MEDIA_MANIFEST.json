@@ -33,5 +33,15 @@
     "bytes": 6426,
     "sha256": "e15d3da4c666a49e8286120c7780e3769c30c8b795764f5763f35a00aa907989",
     "note": "Original generated image optimized to AVIF; not a photograph of actual company aircraft or operations. Original source remains outside repository."
+  },
+  {
+    "path": "apps/web/public/brand/private-jet.avif",
+    "type": "AI-generated conceptual aviation photograph",
+    "status": "integrated in private aviation slide, media library and relevant service cards",
+    "width": 1000,
+    "height": 500,
+    "bytes": 6042,
+    "sha256": "14bee0928cba73f0a9bf33b1d64b805359c93ac6e760343fde09841aeddc79dd",
+    "note": "Illustrative only; not a verified fleet photograph. Original full-resolution source remains outside repository."
   }
 ]

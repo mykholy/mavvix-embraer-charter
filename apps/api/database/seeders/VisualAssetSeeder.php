@@ -1,0 +1,36 @@
+<?php
+namespace Database\Seeders;
+use App\Models\{MediaAsset,ContentEntry,SiteSetting};
+use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\{Storage,DB};
+class VisualAssetSeeder extends Seeder{
+ public function run():void{
+  $assets=[
+   'cargo'=>['cargo-hero.avif','Cargo aviation concept','مشهد توضيحي للطيران التجاري'],
+   'private'=>['private-jet.avif','Executive aviation concept','مشهد توضيحي للطيران الخاص'],
+  ];
+  $registered=[];
+  foreach($assets as $key=>[$file,$name,$ar]){
+   $source=base_path('../web/public/brand/'.$file);
+   if(!is_file($source)){ $this->command?->warn('Bundled media not found: '.$file);continue; }
+   $data=file_get_contents($source);$hash=hash('sha256',$data);
+   $existing=MediaAsset::where('sha256',$hash)->first();
+   if($existing){$registered[$key]=$existing->path;continue;}
+   $path='content/library/mavvix-'.$file;
+   $disk=Storage::disk('public');
+   if($disk->exists($path)&&hash('sha256',$disk->get($path))!==$hash){$this->command?->warn('Media path collision: '.$path);continue;}
+   if(!$disk->exists($path)&&!$disk->put($path,$data))throw new \RuntimeException('Unable to import bundled media.');
+   $asset=MediaAsset::firstOrCreate(['path'=>$path],['name'=>$name,'collection'=>'Aviation concepts','alt'=>['en'=>$name,'ar'=>$ar],'caption'=>['en'=>'AI-generated illustration; not an actual company aircraft.','ar'=>'صورة توضيحية مولدة بالذكاء الاصطناعي، وليست طائرة مملوكة للشركة.'],'source'=>'Original AI-generated concept by Mavvix Software; not verified operational photography.']);
+   $registered[$key]=$asset->path;
+  }
+  if(count($registered)!==2||SiteSetting::where('key','visual_defaults_v1')->exists())return;
+  DB::transaction(function()use($registered){
+   $map=['service'=>['heavy-cargo'=>'cargo','specialized-cargo'=>'cargo','private-jet'=>'private','business-aviation'=>'private'],'aircraft'=>['private-jets'=>'private']];
+   foreach($map as $kind=>$entries)foreach($entries as $slug=>$key){
+    $entry=ContentEntry::where('kind',$kind)->where('slug',$slug)->first();
+    if($entry&&$entry->status==='published'&&!$entry->image&&!$entry->library_image)$entry->update(['library_image'=>$registered[$key]]);
+   }
+   SiteSetting::firstOrCreate(['key'=>'visual_defaults_v1'],['value'=>['applied'=>true]]);
+  });
+ }
+}
