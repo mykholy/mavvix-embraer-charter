@@ -1,8 +1,10 @@
 # Release readiness — 2026-12-05
 
-Verified baseline: PR #5 merged; 9 PHPUnit tests, 34 assertions, 12 browser tests, successful build and protected preview smoke test (run 47490025309).
+Verified baseline: PR #6 merged; 11 PHPUnit tests, 43 assertions, 12 browser tests, successful build and protected preview smoke test (run 47527978518).
 
-CRM candidate: role-scoped inquiry queries and CSV export, follow-up filters, audit activity table, dashboard counts. Tests pending on this candidate.
+CRM: role-scoped inquiry queries and CSV export, follow-up filters, audit activity table, dashboard counts, merged after CI passed.
+
+New candidate: 12 bilingual articles, 20 FAQs, six editable target-market regions, optional sanitized formatted content and a conditional floating contact action. Runtime verification pending. Rich editor does not yet support embedded images or tables. No new fleet or company facts asserted.
 
 ## Outstanding before client preview
 - Additional photography for service and inner pages; only one generated hero is currently integrated.

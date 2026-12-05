@@ -1,6 +1,6 @@
 export type Locale='en'|'ar';
 export type Localized=Partial<Record<Locale,string>>;
-export type Entry={id:number;kind:string;slug:string;title:Localized;summary:Localized;sections?:{type:string;title:Localized;body:Localized;cta?:Localized;image?:string;theme?:string;enabled?:boolean;width?:string;visibility?:string}[];seo?:Partial<Record<Locale,{title?:string;description?:string}>>;image?:string;featured:boolean};
+export type Entry={id:number;kind:string;slug:string;title:Localized;summary:Localized;sections?:{type:string;title:Localized;body:Localized;rich_body?:Localized;cta?:Localized;image?:string;theme?:string;enabled?:boolean;width?:string;visibility?:string}[];seo?:Partial<Record<Locale,{title?:string;description?:string}>>;image?:string;featured:boolean};
 export type Site={settings:Record<string,Record<string,string>>;launch:boolean};
 export const apiUrl=()=> (process.env.API_URL||'http://127.0.0.1:8000').replace(/\/$/,'');
 export const local=(v:Localized|undefined,l:Locale)=>v?.[l]||'';
