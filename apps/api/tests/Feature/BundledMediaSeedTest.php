@@ -50,7 +50,9 @@ class BundledMediaSeedTest extends TestCase{
   $this->assertSame('content/library/mavvix-private-jet.avif',$article->fresh()->library_image);
   $this->assertSame('content/client-service.png',$service->fresh()->image);
   $this->assertNull($service->fresh()->library_image);
-  $article->update(['library_image'=>null]);$this->seed();
+  $article->refresh()->update(['library_image'=>null]);
+  $this->assertNull($article->fresh()->library_image);
+  $this->seed();
   $this->assertNull($article->fresh()->library_image);
  }
 }
