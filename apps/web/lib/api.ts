@@ -17,4 +17,4 @@ export async function site(){const s=await get<Site>('/site');if(!s)throw new Er
 export function entryImage(item:{image?:string;library_image?:string}){return media(item.library_image)||media(item.image);}
 export function media(path?:string){if(!path)return undefined;if(path==='content/library/mavvix-cargo-hero.avif')return '/brand/cargo-hero.avif';if(path==='content/library/mavvix-private-jet.avif')return '/brand/private-jet.avif';if(path.startsWith('/brand/'))return path;if(!/^[a-zA-Z0-9_./-]+$/.test(path)||path.includes('..')||path.startsWith('/'))return undefined;return '/media/'+path;}
 
-export function isIllustrativeImage(path?:string){return path==='/brand/cargo-hero.avif'||path==='/brand/private-jet.avif';}
+export function isIllustrativeImage(path?:string){return path==='/brand/cargo-hero.avif'||path==='/brand/private-jet.avif'||/^\/media\/content\/library\/mavvix-concept-[a-z0-9-]+\.webp$/.test(path||'');}
