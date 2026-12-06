@@ -34,5 +34,6 @@ class DatabaseSeeder extends Seeder {
   $this->call(DetailContentSeeder::class);
   $this->call(ChromeSeeder::class);
   $this->call(VisualAssetSeeder::class);
+  $this->call(AdditionalVisualSeeder::class);
  }
 }

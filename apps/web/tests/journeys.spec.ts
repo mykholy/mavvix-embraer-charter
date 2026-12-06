@@ -159,3 +159,17 @@ test('private aviation imagery and managed navigation',async({page})=>{
   await expect(page.locator('.imagebanner .photo-disclosure')).toBeVisible();
  }
 });
+
+test('default seeded article and industry images decode through the media proxy',async({page})=>{
+ for(const locale of ['en','ar']){
+  await page.goto('/'+locale+'/insights');
+  const cards=page.locator('.cards-insights .entry');
+  await expect(cards).toHaveCount(12);
+  await expect(cards.locator('img')).toHaveCount(12);
+  const image=cards.locator('img[src="/media/content/library/mavvix-concept-cargo-loading.webp"]');
+  await image.scrollIntoViewIfNeeded();
+  await expect.poll(()=>image.evaluate((img:HTMLImageElement)=>img.complete?img.naturalWidth:0)).toBe(414);
+  await page.goto('/'+locale+'/industries');
+  await expect(page.locator('.entry-industry img')).toHaveCount(8);
+ }
+});
