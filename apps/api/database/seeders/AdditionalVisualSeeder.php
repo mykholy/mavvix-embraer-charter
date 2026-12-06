@@ -5,8 +5,8 @@ use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\{Storage,DB};
 class AdditionalVisualSeeder extends Seeder{
  public function run():void{
-  $root=getenv('CHARTER_MEDIA_IMPORT_DIR');
-  if(!$root||!is_file($root.'/manifest.json'))throw new \RuntimeException('Set CHARTER_MEDIA_IMPORT_DIR to the extracted media pack.');
+  $root=getenv('CHARTER_MEDIA_IMPORT_DIR')?:__DIR__.'/data/media';
+  if(!$root||!is_file($root.'/manifest.json'))throw new \RuntimeException('Bundled media manifest missing or external import directory invalid.');
   $rows=json_decode(file_get_contents($root.'/manifest.json'),true,512,JSON_THROW_ON_ERROR);
   if(!is_array($rows)||count($rows)<1||count($rows)>100)throw new \RuntimeException('Invalid image manifest.');
   $disk=Storage::disk('public');$count=0;$validated=[];$seen=[];

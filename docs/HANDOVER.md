@@ -18,3 +18,6 @@ Verify legal entity, trademark and operating role, applicable licensing, contact
 
 ## Outstanding original scope
 40–60 distinct high-resolution photographs (18 concepts available, 16 low-resolution crops separately distributed); complete Arabic admin localization, advanced visual builder and analytics, rich media insertion, real mail delivery, hosted backup/restore, live verification and final client acceptance. Do not claim full contractual completion.
+
+## Self-contained seed candidate
+All 16 previously distributed WebP binaries have been added to the repository with verified Git blob SHA values, in addition to the two existing hero files. Normal db:seed now invokes the importer automatically. The separately distributed ZIP is no longer required after this candidate is merged. Standard deployment still requires persistent storage, storage:link and matching frontend/backend configuration. CI must pass on the combined change before claiming runtime verification. The original 40–60 high-resolution photo target is not satisfied by the 18 available concept assets.

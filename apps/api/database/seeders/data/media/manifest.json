@@ -1,0 +1,222 @@
+[
+  {
+    "file": "mavvix-concept-cargo-loading.webp",
+    "name": "Commercial cargo loading",
+    "ar": "تحميل الشحن التجاري",
+    "sha256": "050caf05fd0a31f28d52016467daa25b18edd9181d89a64e1a707a2c69ba1723",
+    "targets": [
+      [
+        "article",
+        "commercial-inquiry"
+      ]
+    ]
+  },
+  {
+    "file": "mavvix-concept-cargo-apron.webp",
+    "name": "Cargo aircraft on apron",
+    "ar": "طائرة شحن على ساحة المطار",
+    "sha256": "3c276e3824635576e12668da63bac0eacc950645e64715664af6024e11bf5b96",
+    "targets": [
+      [
+        "service",
+        "aircraft-charter"
+      ]
+    ]
+  },
+  {
+    "file": "mavvix-concept-civil-turboprop.webp",
+    "name": "Civil turboprop concept",
+    "ar": "مشهد توضيحي لطائرة مدنية مروحية",
+    "sha256": "f60d55bc1423cfc67bf21ec20b278783072ccef6158a247a7c5eb6a9309a5e46",
+    "targets": [
+      [
+        "article",
+        "inquiry-versus-reservation"
+      ]
+    ]
+  },
+  {
+    "file": "mavvix-concept-cargo-sunset.webp",
+    "name": "Cargo aircraft at sunset",
+    "ar": "طائرة شحن عند الغروب",
+    "sha256": "b3e13ad5f314a0aebbaede466323fd3fb09ac2fbd6a4f7b1ad18c4205b16a7d5",
+    "targets": [
+      [
+        "article",
+        "aircraft-types"
+      ]
+    ]
+  },
+  {
+    "file": "mavvix-concept-aviation-hangar.webp",
+    "name": "Civil aviation hangar",
+    "ar": "حظيرة طيران مدني",
+    "sha256": "965aebb0741f9632c0e5f9d6c855fb5b0ff554c6b9c628a7d5ac83b8784ec2b3",
+    "targets": [
+      [
+        "industry",
+        "aviation-logistics"
+      ]
+    ]
+  },
+  {
+    "file": "mavvix-concept-logistics-warehouse.webp",
+    "name": "Commercial logistics warehouse",
+    "ar": "مستودع لوجستي تجاري",
+    "sha256": "738d1c80c4075865539f8ac6c208a5b798bcb20b0d2273649f4108de16b1e7fd",
+    "targets": [
+      [
+        "industry",
+        "logistics"
+      ]
+    ]
+  },
+  {
+    "file": "mavvix-concept-commercial-freight.webp",
+    "name": "Commercial freight concept",
+    "ar": "مشهد للشحن التجاري",
+    "sha256": "60871872318cf5ce66f03c26bb2b8a82b347d44da405cb294daf69f475f7eebd",
+    "targets": [
+      [
+        "industry",
+        "freight-forwarding"
+      ],
+      [
+        "industry",
+        "humanitarian"
+      ]
+    ]
+  },
+  {
+    "file": "mavvix-concept-airport-terminal.webp",
+    "name": "Airport terminal at blue hour",
+    "ar": "مبنى مطار في الساعة الزرقاء",
+    "sha256": "976b828c82fd23433cef40678eca9b6b4077e09c4f20b1115aa3391f9eeedac5",
+    "targets": [
+      [
+        "service",
+        "international"
+      ],
+      [
+        "article",
+        "information-and-privacy"
+      ]
+    ]
+  },
+  {
+    "file": "mavvix-concept-freight-containers.webp",
+    "name": "Commercial freight containers",
+    "ar": "حاويات شحن تجاري",
+    "sha256": "24129d3dc0c3bf5ed64a1b7fcb50824adcdfb49d434a819666b159ef1bcddd21",
+    "targets": [
+      [
+        "industry",
+        "manufacturing"
+      ]
+    ]
+  },
+  {
+    "file": "mavvix-concept-cargo-facility.webp",
+    "name": "Commercial cargo facility",
+    "ar": "منشأة شحن تجاري",
+    "sha256": "a8c6d989599915c24b13cc9bfee4552fe2bc268177189f8072a5aa8d1d486095",
+    "targets": [
+      [
+        "industry",
+        "industrial-equipment"
+      ],
+      [
+        "industry",
+        "automotive"
+      ]
+    ]
+  },
+  {
+    "file": "mavvix-concept-business-meeting.webp",
+    "name": "Business planning meeting",
+    "ar": "اجتماع تخطيط أعمال",
+    "sha256": "6cce2cc4a60d941ca822bd27ad3b6905ba46d20c5fbe0fec70fa05918cdeda60",
+    "targets": [
+      [
+        "industry",
+        "corporate-travel"
+      ],
+      [
+        "article",
+        "executive-travel"
+      ],
+      [
+        "article",
+        "charter-quotation"
+      ]
+    ]
+  },
+  {
+    "file": "mavvix-concept-packaged-goods.webp",
+    "name": "Packaged commercial goods",
+    "ar": "بضائع تجارية معبأة",
+    "sha256": "c37efa2bc4391ed9c01bdce3988f10d1ac7910bc511d8297bd8309a715afe172",
+    "targets": [
+      [
+        "article",
+        "reviewing-quotation-conditions"
+      ]
+    ]
+  },
+  {
+    "file": "mavvix-concept-airport-aerial.webp",
+    "name": "Airport aerial concept",
+    "ar": "مشهد جوي توضيحي لمطار",
+    "sha256": "c055fd86c60824d9de290d2bf9ebb23224e87ff1e0f96d8ed93ec7923740be2e",
+    "targets": [
+      [
+        "page",
+        "coverage"
+      ]
+    ]
+  },
+  {
+    "file": "mavvix-concept-aircraft-clouds.webp",
+    "name": "Civil aircraft above clouds",
+    "ar": "طائرة مدنية فوق السحاب",
+    "sha256": "bf85a672e7a3bc138a57651aa285628723c6cd4a0699e8e785ed84d2d37f7d73",
+    "targets": [
+      [
+        "article",
+        "international-communication"
+      ],
+      [
+        "article",
+        "flexible-dates"
+      ]
+    ]
+  },
+  {
+    "file": "mavvix-concept-aircraft-detail.webp",
+    "name": "Aircraft fuselage detail",
+    "ar": "تفاصيل هيكل طائرة",
+    "sha256": "121df026f89a1adffe4aade100fc1388d20790cf17231c61476cb1197f06443e",
+    "targets": [
+      [
+        "article",
+        "responsible-aviation"
+      ]
+    ]
+  },
+  {
+    "file": "mavvix-concept-runway-lights.webp",
+    "name": "Runway lights at sunset",
+    "ar": "أضواء مدرج عند الغروب",
+    "sha256": "7c380f6c3f4cf389b8b2eb9cc704798a0188d37aecd073da6f062fb3e179a76c",
+    "targets": [
+      [
+        "page",
+        "how-charter-works"
+      ],
+      [
+        "article",
+        "inquiry-reference"
+      ]
+    ]
+  }
+]
