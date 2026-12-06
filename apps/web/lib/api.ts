@@ -1,3 +1,4 @@
+import {cache} from 'react';
 export type Locale='en'|'ar';
 export type Localized=Partial<Record<Locale,string>>;
 export type Entry={id:number;kind:string;slug:string;title:Localized;summary:Localized;sections?:{type:string;title:Localized;body:Localized;rich_body?:Localized;cta?:Localized;image?:string;library_image?:string;theme?:string;enabled?:boolean;width?:string;visibility?:string}[];seo?:Partial<Record<Locale,{title?:string;description?:string}>>;image?:string;library_image?:string;featured:boolean};
@@ -8,7 +9,7 @@ export type Site={chrome?:Chrome|null;settings:Record<string,Record<string,strin
 export const apiUrl=()=> (process.env.API_URL||'http://127.0.0.1:8000').replace(/\/$/,'');
 export const local=(v:Localized|undefined,l:Locale)=>v?.[l]||'';
 export function internalHeaders():Record<string,string>{const token=process.env.CHARTER_INTERNAL_API_TOKEN;return token?{'X-Charter-Internal-Token':token}:{};}
-export async function get<T>(path:string):Promise<T|null>{const res=await fetch(apiUrl()+'/api/v1'+path,{headers:internalHeaders(),cache:'no-store',signal:AbortSignal.timeout(10000)});if(res.status===404)return null;if(!res.ok)throw new Error('Content service unavailable');return res.json();}
+export const get=cache(async <T,>(path:string):Promise<T|null>=>{const res=await fetch(apiUrl()+'/api/v1'+path,{headers:internalHeaders(),cache:'no-store',signal:AbortSignal.timeout(10000)});if(res.status===404)return null;if(!res.ok)throw new Error('Content service unavailable');return res.json();});
 export type EntryPage={data:Entry[];current_page:number;last_page:number;total:number};
 export async function entryPage(kind:string,q='',page=1){const params=new URLSearchParams({page:String(page)});if(q)params.set('q',q.slice(0,100));return (await get<EntryPage>('/content/'+kind+'?'+params))||{data:[],current_page:1,last_page:1,total:0};}
 export async function entries(kind:string,q=''){return (await entryPage(kind,q)).data;}

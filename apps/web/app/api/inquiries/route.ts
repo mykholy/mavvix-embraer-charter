@@ -8,6 +8,8 @@ export async function POST(req:Request){
  if(body.length>16000)return Response.json({message:'Request too large'},{status:413});
  try{
  const r=await fetch(apiUrl()+'/api/v1/inquiries',{method:'POST',headers:{...internalHeaders(),'Content-Type':'application/json',Accept:'application/json'},body,cache:'no-store',signal:AbortSignal.timeout(15000)});
- return new Response(await r.text(),{status:r.status,headers:{'Content-Type':'application/json','Cache-Control':'no-store'}});
+ const headers=new Headers({'Content-Type':'application/json','Cache-Control':'no-store'});
+ const retry=r.headers.get('retry-after');if(retry)headers.set('Retry-After',retry);
+ return new Response(await r.text(),{status:r.status,headers});
  }catch{return Response.json({message:'Service unavailable'},{status:503});}
 }
