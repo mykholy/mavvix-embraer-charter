@@ -196,7 +196,7 @@ test('route planner and detailed pages remain functional',async({page})=>{
  await page.getByRole('button',{name:'Private',exact:true}).click();
  await page.getByLabel('Departure city / airport').fill('Cairo');
  await page.getByLabel('Destination city / airport').fill('Paris');
- await page.getByLabel('Passengers').fill('3');
+ await page.getByLabel('Passengers',{exact:true}).fill('3');
  await page.getByRole('link',{name:'Prepare my inquiry'}).click();
  await expect(page.getByLabel('Departure city / airport')).toHaveValue('Cairo');
  await expect(page.getByLabel('Destination city / airport')).toHaveValue('Paris');
@@ -205,4 +205,20 @@ test('route planner and detailed pages remain functional',async({page})=>{
  await expect(page.locator('.detailhero h1')).toBeVisible();
  await expect(page.getByRole('heading',{name:'What to prepare for your inquiry'})).toBeVisible();
  await expect(page.getByRole('heading',{name:'Continue exploring'})).toBeVisible();
+});
+
+test('rate limited inquiry displays retry guidance without losing entered values',async({page})=>{
+ await page.goto('/en/quote');
+ await page.route('**/api/inquiries',route=>route.fulfill({status:429,contentType:'application/json',headers:{'Retry-After':'120'},body:JSON.stringify({message:'Too Many Attempts.'})}));
+ await page.getByLabel('Requirements').fill('Commercial inquiry test');
+ await page.getByRole('button',{name:'Continue'}).click();
+ await page.getByLabel('Full name').fill('CI fixture');
+ await page.getByLabel('Email').fill('ci-rate-limit@example.com');
+ await page.getByLabel('International phone').fill('+10000000000');
+ await page.getByRole('button',{name:'Continue'}).click();
+ await page.getByRole('checkbox').check();
+ await page.getByRole('button',{name:'Submit inquiry'}).click();
+ await expect(page.getByRole('alert')).toContainText('2 minute(s)');
+ await page.getByRole('button',{name:'Back'}).click();
+ await expect(page.getByLabel('Full name')).toHaveValue('CI fixture');
 });
