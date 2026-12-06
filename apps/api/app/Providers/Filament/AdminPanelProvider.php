@@ -17,7 +17,7 @@ use Illuminate\Routing\Middleware\SubstituteBindings;
 class AdminPanelProvider extends PanelProvider {
  public function panel(Panel $panel): Panel {
   return $panel->default()->id('admin')->path('admin')->login()
-    ->brandName('Embraer Charter • Operations')->colors(['primary'=>Color::hex('#102D4B')])
+    ->databaseNotifications()->brandName('Embraer Charter • Operations')->colors(['primary'=>Color::hex('#102D4B')])
     ->discoverResources(in: app_path('Filament/Resources'),for:'App\\Filament\\Resources')
     ->pages([Dashboard::class])->discoverWidgets(in:app_path('Filament/Widgets'),for:'App\\Filament\\Widgets')
     ->middleware([EncryptCookies::class,AddQueuedCookiesToResponse::class,StartSession::class,AuthenticateSession::class,ShareErrorsFromSession::class,VerifyCsrfToken::class,SubstituteBindings::class,DisableBladeIconComponents::class,DispatchServingFilamentEvent::class])
