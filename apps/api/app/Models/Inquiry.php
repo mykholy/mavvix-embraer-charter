@@ -16,8 +16,10 @@ class Inquiry extends Model {
  public function scopeDueForFollowUp(\Illuminate\Database\Eloquent\Builder $query):\Illuminate\Database\Eloquent\Builder {
   return $query->whereNotNull('follow_up_at')->where('follow_up_at','<=',now())->whereNotIn('status',['closed_won','closed_lost','cancelled','spam']);
  }
+ public function customer(){return $this->belongsTo(Customer::class);}
  public function assignee(){return $this->belongsTo(User::class,'assigned_to');}
  protected static function booted():void {
+  static::creating(function(self $inquiry){$inquiry->customer_id=Customer::fromInquiry($inquiry)->id;});
   static::updated(function(self $inquiry){
    foreach(['status','priority','assigned_to','follow_up_at'] as $field){
     if(!$inquiry->wasChanged($field))continue;

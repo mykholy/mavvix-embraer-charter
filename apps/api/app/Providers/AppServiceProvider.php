@@ -8,6 +8,6 @@ use Illuminate\Support\Facades\Gate;
 class AppServiceProvider extends ServiceProvider {
  public function boot(): void {
   RateLimiter::for('inquiries', fn(Request $r)=>Limit::perMinute(5)->by($r->ip()));
-  Gate::before(fn($user,$ability)=>$user->role==='super_admin'?true:null);
+  Gate::before(fn($user,$ability)=>$user->role==='super_admin'&&!in_array($ability,['delete','deleteAny','forceDelete','forceDeleteAny'],true)?true:null);
  }
 }
