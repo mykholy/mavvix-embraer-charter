@@ -14,7 +14,7 @@ class SiteSettingResource extends Resource{
  public static function form(Schema $schema):Schema{
  $is=fn($key)=>fn(?SiteSetting $record)=>$record?->key===$key;
  $routes=['quote'=>'General quote','cargo'=>'Cargo quote','private'=>'Private quote','aircraft'=>'Aircraft directory','services'=>'Services','contact'=>'Contact'];
- $menuRoutes=['home'=>'Home','services'=>'Services','aircraft'=>'Aircraft','about'=>'About','industries'=>'Industries','insights'=>'Insights','coverage'=>'International markets','how-charter-works'=>'How it works','contact'=>'Contact','faq'=>'FAQ','privacy'=>'Privacy','quote'=>'Quote'];
+ $menuRoutes=['home'=>'Home','services'=>'Services','aircraft'=>'Aircraft','about'=>'About','industries'=>'Industries','insights'=>'Insights','coverage'=>'International markets','how-charter-works'=>'How it works','contact'=>'Contact','faq'=>'FAQ','privacy'=>'Privacy','tools'=>'Planning tools','quote'=>'Quote'];
  $menu=fn($key,$label)=>Repeater::make('value.'.$key)->label($label)->schema([
   Select::make('route')->options($menuRoutes)->required(),
   TextInput::make('label_en')->maxLength(60),TextInput::make('label_ar')->maxLength(60),
@@ -22,7 +22,7 @@ class SiteSettingResource extends Resource{
  ])->reorderable()->maxItems(12)->columnSpanFull()->visible($is('chrome'));
  return $schema->components([
  TextInput::make('key')->disabled(),
- ...array_map(fn($key)=>Toggle::make('value.'.$key)->default(true)->visible($is('chrome')),['topbar','sticky_header','header_quote','floating_contact','footer_quote']),
+ ...array_map(fn($key)=>Toggle::make('value.'.$key)->default(true)->visible($is('chrome')),['topbar','sticky_header','header_quote','floating_contact','footer_quote','planning_tools']),
  ...array_map(fn($key)=>TextInput::make('value.'.$key)->maxLength(160)->visible($is('chrome')),['topbar_en','topbar_ar','brand_subtitle_en','brand_subtitle_ar','quote_en','quote_ar','footer_title_en','footer_title_ar','contact_title_en','contact_title_ar']),
  $menu('header_links','Header navigation'),$menu('footer_links','Footer navigation'),
  ...array_map(fn($key)=>TextInput::make('value.'.$key)->url()->maxLength(500)->visible($is('chrome')),['facebook_url','instagram_url','linkedin_url']),

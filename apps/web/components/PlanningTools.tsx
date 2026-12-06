@@ -7,7 +7,7 @@ export function PlanningTools({locale}:{locale:Locale}){
  const ar=locale==='ar',t=(en:string,a:string)=>ar?a:en;
  const [length,L]=useState('120'),[width,W]=useState('80'),[height,H]=useState('100'),[count,C]=useState('1'),[weight,M]=useState('100');
  const [origin,O]=useState(''),[destination,D]=useState(''),[type,T]=useState('cargo'),[passengers,P]=useState('1'),[checked,Check]=useState<string[]>([]);
- const n=[length,width,height,count,weight].map(Number),valid=[length,width,height,count,weight].every(x=>x.trim()!=='')&&n.every(x=>Number.isFinite(x)&&x>0&&x<=100000)&&Number.isInteger(n[3]);
+ const n=[length,width,height,count,weight].map(Number),valid=[length,width,height,count,weight].every(x=>x.trim()!=='')&&n.every(x=>Number.isFinite(x)&&x>0&&x<=100000)&&Number.isInteger(n[3])&&n[3]<=10000;
  const volume=valid?n[0]*n[1]*n[2]*n[3]/1000000:0,total=valid?n[3]*n[4]:0;
  const fmt=(v:number)=>new Intl.NumberFormat(locale,{maximumFractionDigits:3}).format(v);
  const quote='/'+locale+'/quote?';
