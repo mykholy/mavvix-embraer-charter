@@ -1,7 +1,7 @@
 import type {Locale,MenuLink} from './api';
-const labels:Record<string,[string,string]>={home:['Home','الرئيسية'],services:['Services','الخدمات'],aircraft:['Aircraft','الطائرات'],about:['About','عن الشركة'],industries:['Industries','القطاعات'],insights:['Insights','رؤى الطيران'],coverage:['Global inquiries','الأسواق الدولية'],'how-charter-works':['How it works','آلية العمل'],contact:['Contact','التواصل'],faq:['FAQ','الأسئلة الشائعة'],privacy:['Privacy','الخصوصية'],quote:['Request a quote','طلب عرض سعر']};
+const labels:Record<string,[string,string]>={home:['Home','الرئيسية'],services:['Services','الخدمات'],aircraft:['Aircraft','الطائرات'],about:['About','عن الشركة'],industries:['Industries','القطاعات'],insights:['Insights','رؤى الطيران'],coverage:['Global inquiries','الأسواق الدولية'],'how-charter-works':['How it works','آلية العمل'],contact:['Contact','التواصل'],faq:['FAQ','الأسئلة الشائعة'],privacy:['Privacy','الخصوصية'],tools:['Planning tools','أدوات التخطيط'],quote:['Request a quote','طلب عرض سعر']};
 export const headerRoutes=['home','services','aircraft','about','insights','contact'];
-export const footerRoutes=['services','aircraft','about','industries','insights','coverage','how-charter-works','contact','faq','privacy'];
+export const footerRoutes=['services','aircraft','about','industries','insights','coverage','how-charter-works','tools','contact','faq','privacy'];
 export function menuLinks(config:MenuLink[]|undefined,defaults:string[],locale:Locale,legacy:Record<string,string>={}){
  const rows=Array.isArray(config)?config:defaults.map(route=>({route,enabled:true} as MenuLink));
  const seen=new Set<string>();

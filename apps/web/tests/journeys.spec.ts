@@ -173,3 +173,52 @@ test('default seeded article and industry images decode through the media proxy'
   await expect(page.locator('.entry-industry img')).toHaveCount(8);
  }
 });
+
+test('planning tools calculate volume and prefill the inquiry without submitting',async({page})=>{
+ await page.goto('/en/tools');
+ await expect(page.getByRole('heading',{name:'Charter planning tools'})).toBeVisible();
+ await page.getByLabel('Length (cm)').fill('100');
+ await page.getByLabel('Width (cm)').fill('100');
+ await page.getByLabel('Height (cm)').fill('100');
+ await page.getByLabel('Pieces',{exact:true}).fill('2');
+ await page.getByLabel('Weight per piece (kg)').fill('25');
+ await expect(page.locator('.tool-results')).toContainText('2 m³');
+ await expect(page.locator('.tool-results')).toContainText('50 kg');
+ await page.getByRole('link',{name:'Use in inquiry'}).click();
+ await expect(page.getByLabel('Requirements')).toHaveValue(/2 m³/);
+ await page.goto('/ar/tools');
+ await expect(page.getByRole('heading',{name:'أدوات تخطيط التأجير'})).toBeVisible();
+ await page.getByLabel('وصف الشحنة والكميات').check();
+ await expect(page.getByRole('progressbar')).toHaveAttribute('aria-valuenow','1');
+});
+test('route planner and detailed pages remain functional',async({page})=>{
+ await page.goto('/en/tools');
+ await page.getByRole('button',{name:'Private',exact:true}).click();
+ await page.getByLabel('Departure city / airport').fill('Cairo');
+ await page.getByLabel('Destination city / airport').fill('Paris');
+ await page.getByLabel('Passengers',{exact:true}).fill('3');
+ await page.getByRole('link',{name:'Prepare my inquiry'}).click();
+ await expect(page.getByLabel('Departure city / airport')).toHaveValue('Cairo');
+ await expect(page.getByLabel('Destination city / airport')).toHaveValue('Paris');
+ await expect(page.getByLabel('Requirements')).toHaveValue('Passengers: 3');
+ await page.goto('/en/services/private-jet');
+ await expect(page.locator('.detailhero h1')).toBeVisible();
+ await expect(page.getByRole('heading',{name:'What to prepare for your inquiry'})).toBeVisible();
+ await expect(page.getByRole('heading',{name:'Continue exploring'})).toBeVisible();
+});
+
+test('rate limited inquiry displays retry guidance without losing entered values',async({page})=>{
+ await page.goto('/en/quote');
+ await page.route('**/api/inquiries',route=>route.fulfill({status:429,contentType:'application/json',headers:{'Retry-After':'120'},body:JSON.stringify({message:'Too Many Attempts.'})}));
+ await page.getByLabel('Requirements').fill('Commercial inquiry test');
+ await page.getByRole('button',{name:'Continue'}).click();
+ await page.getByLabel('Full name').fill('CI fixture');
+ await page.getByLabel('Email').fill('ci-rate-limit@example.com');
+ await page.getByLabel('International phone').fill('+10000000000');
+ await page.getByRole('button',{name:'Continue'}).click();
+ await page.getByRole('checkbox').check();
+ await page.getByRole('button',{name:'Submit inquiry'}).click();
+ await expect(page.locator('.formcard').getByRole('alert')).toContainText('2 minute(s)');
+ await page.getByRole('button',{name:'Back'}).click();
+ await expect(page.getByLabel('Full name')).toHaveValue('CI fixture');
+});
