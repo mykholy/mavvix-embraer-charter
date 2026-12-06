@@ -218,7 +218,7 @@ test('rate limited inquiry displays retry guidance without losing entered values
  await page.getByRole('button',{name:'Continue'}).click();
  await page.getByRole('checkbox').check();
  await page.getByRole('button',{name:'Submit inquiry'}).click();
- await expect(page.getByRole('alert')).toContainText('2 minute(s)');
+ await expect(page.locator('.formcard').getByRole('alert')).toContainText('2 minute(s)');
  await page.getByRole('button',{name:'Back'}).click();
  await expect(page.getByLabel('Full name')).toHaveValue('CI fixture');
 });
