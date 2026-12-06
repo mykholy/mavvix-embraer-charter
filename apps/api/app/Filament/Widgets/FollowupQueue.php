@@ -6,6 +6,8 @@ use Filament\Widgets\TableWidget;
 use Filament\Tables\Table;
 use Filament\Tables\Columns\TextColumn;
 class FollowupQueue extends TableWidget{
+ protected static bool $isLazy=false;
+ protected static ?int $sort=3;
  protected static ?string $heading='Due follow-ups';
  protected int|string|array $columnSpan='full';
  public static function canView():bool{return in_array(auth()->user()?->role,['super_admin','administrator','sales_manager','sales_agent'],true);}
