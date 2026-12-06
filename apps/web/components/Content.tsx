@@ -1,14 +1,14 @@
 import Link from 'next/link';
 import {safeRich} from '../lib/safe-rich';
 import { ArrowUpRight,Plane,Package,Globe2,ShieldCheck,BriefcaseBusiness } from 'lucide-react';
-import { local,media,entryImage,entries,type Entry,type Locale } from '../lib/api';
+import { local,media,entryImage,isIllustrativeImage,entries,type Entry,type Locale } from '../lib/api';
 export function EntryCards({items,locale,route}:{items:Entry[];locale:Locale;route:string}){
  const ar=locale==='ar';
  return <div className={'cards cards-'+route}>{items.map((item,i)=>{
  const image=entryImage(item),aircraft=item.kind==='aircraft',article=item.kind==='article';
  const Icon=aircraft?Plane:article?Globe2:/private|business|executive|corporate/.test(item.slug)?BriefcaseBusiness:/international|travel|global/.test(item.slug)?Globe2:/responsib|safety|privacy/.test(item.slug)?ShieldCheck:Package;
  return <article className={'entry entry-'+item.kind+(image?' has-photo':' no-photo')} key={item.id}>
- {image?<img className="entry-photo" src={image} alt={local(item.title,locale)} loading="lazy"/>:aircraft?<div className={'aircraft-art art'+(i%3)} aria-hidden="true"><span className="aircraft-art-label">{ar?'فئة طائرة':'AIRCRAFT CATEGORY'}</span><Plane size={64} strokeWidth={1.05}/><span className="aircraft-art-index">{String(i+1).padStart(2,'0')}</span></div>:null}
+ {image?<div className="entry-media"><img className="entry-photo" src={image} alt={isIllustrativeImage(image)?(ar?'مشهد توضيحي للطيران':'Illustrative aviation scene'):local(item.title,locale)} loading="lazy"/>{isIllustrativeImage(image)&&<span className="photo-disclosure">{ar?'صورة توضيحية':'Illustrative image'}</span>}</div>:aircraft?<div className={'aircraft-art art'+(i%3)} aria-hidden="true"><span className="aircraft-art-label">{ar?'فئة طائرة':'AIRCRAFT CATEGORY'}</span><Plane size={64} strokeWidth={1.05}/><span className="aircraft-art-index">{String(i+1).padStart(2,'0')}</span></div>:null}
  <div className="entrybody">
  {!image&&!aircraft&&<div className="entry-icon" aria-hidden="true"><Icon size={24} strokeWidth={1.5}/></div>}
  <span className="eyebrow">{article?(ar?'رؤى الطيران':'AVIATION INSIGHTS'):aircraft?(ar?'مرجع للاستفسار':'INQUIRY REFERENCE'):(ar?'استكشف':'EXPLORE')}</span>

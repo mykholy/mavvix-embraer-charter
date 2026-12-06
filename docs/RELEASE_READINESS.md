@@ -27,3 +27,6 @@ PR #8 merged after 13 backend tests / 52 assertions and 16 browser tests passed 
 
 ## Media library QA correction
 Run 47561536989 passed backend, build and protected production preview, but 14 of 16 browser cases passed. Both admin cases reached the library navigation and timed out waiting for the exact heading `Media assets`. This patch explicitly defines the route and page title, checks HTTP status and navigates through the Add image action, and adds HTTP tests for administrator, content manager, viewer and sales agent access. Revalidation required before merge. No test removed or skipped.
+
+## Site chrome and imagery candidate
+PR #11 passed 23 backend tests / 75 assertions, 18 browser tests and MySQL before merge. This candidate adds a second original AI aviation image and imports two concept assets into the reusable library, default assignments to relevant service and private-jet pages, editable bilingual navigation and header/footer controls. CI pending. Two unique photos are not the original target of 40–60. Additional aircraft, cabin, cargo, facilities and editorial imagery, full CMS scope, actual client approval and remote deployment remain outstanding.
