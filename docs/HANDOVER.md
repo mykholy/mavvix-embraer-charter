@@ -14,3 +14,6 @@ Customer directory, backfill, due follow-up queue, scheduled in-app notification
 Verified company details, licenses/operating role and trademark clearance; approved privacy/legal text; approved images; real contact details; security/performance and backup review; explicit launch approval. Keep PUBLIC_LAUNCH=false until approved.
 ## Known scope gaps
 Two unique generated photos (target 40–60); not all original admin capabilities, Arabic admin localization, analytics, rich media insertion, Lighthouse audit, real mail and hosting. No public URL or verified production infrastructure available. Do not describe candidate as complete production release.
+
+## Post-merge browser regression
+Run 47598754194 had 19/20 browser passes; the desktop admin sign-in submitted an empty Livewire password state even though the DOM input showed the value. The candidate now waits for Livewire/Alpine initialization and uses actual sequential key input, then checks field values before submitting. Added customer directory browser navigation. Re-run required; no test disabled.
