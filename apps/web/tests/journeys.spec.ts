@@ -29,9 +29,9 @@ test('submit complete charter inquiry and receive a reference',async({page},info
 });
 
 test('public pages and responsive captures',async({page},info)=>{
-  test.setTimeout(90000);
+  test.setTimeout(120000);
   for(const locale of ['en','ar']){
-    for(const route of ['', '/services','/aircraft','/about','/contact','/quote','/industries','/insights']){
+    for(const route of ['', '/services','/aircraft','/about','/contact','/quote','/industries','/insights','/tools','/services/private-jet','/aircraft/il-76','/insights/commercial-inquiry']){
       const response=await page.goto('/'+locale+route);
       expect(response?.status()).toBe(200);
       await expect(page.getByRole('heading',{level:1})).toBeVisible();
@@ -40,8 +40,8 @@ test('public pages and responsive captures',async({page},info)=>{
         return {width,scroll:document.documentElement.scrollWidth,offenders:Array.from(document.querySelectorAll('body *')).map(el=>({el,rect:el.getBoundingClientRect()})).filter(({rect})=>rect.width>0&&(rect.right>width+2||rect.left< -2)).slice(0,12).map(({el,rect})=>({tag:el.tagName,cls:el.getAttribute('class'),left:Math.round(rect.left),right:Math.round(rect.right)}))};
       });
       expect(overflow.scroll,'Horizontal overflow at '+locale+route+' '+JSON.stringify(overflow)).toBeLessThanOrEqual(overflow.width+2);
-      if(['','/aircraft','/quote','/contact','/services','/insights','/about'].includes(route)){
-        await page.screenshot({path:info.outputPath(locale+'-'+(route.slice(1)||'home')+'.png'),fullPage:true,animations:'disabled'});
+      if(['','/aircraft','/quote','/contact','/services','/insights','/about','/tools','/services/private-jet','/aircraft/il-76','/insights/commercial-inquiry'].includes(route)){
+        await page.screenshot({path:info.outputPath(locale+'-'+(route.slice(1).replaceAll('/','-')||'home')+'.png'),fullPage:true,animations:'disabled'});
       }
     }
   }
@@ -64,6 +64,7 @@ test('staff can sign in and open admin dashboard',async({page},info)=>{
   await expect(page).toHaveURL(/\/admin\/?$/,{timeout:20000});
   await expect(page.getByText('Dashboard',{exact:true}).first()).toBeVisible();
   await expect(page.getByText('Total inquiries',{exact:true})).toBeVisible({timeout:15000});
+  await expect(page.getByText('Due follow-ups',{exact:true}).first()).toBeVisible();
   await page.screenshot({path:info.outputPath('admin.png'),fullPage:true,animations:'disabled'});
   const customers=await page.goto(api+'/admin/customers');
   expect(customers?.status()).toBe(200);
@@ -221,4 +222,14 @@ test('rate limited inquiry displays retry guidance without losing entered values
  await expect(page.locator('.formcard').getByRole('alert')).toContainText('2 minute(s)');
  await page.getByRole('button',{name:'Back'}).click();
  await expect(page.getByLabel('Full name')).toHaveValue('CI fixture');
+});
+
+test('about and contact use seeded conceptual images in both locales',async({page})=>{
+ for(const locale of ['en','ar'])for(const [route,file] of [['about','aviation-hangar'],['contact','business-meeting']]){
+  await page.goto('/'+locale+'/'+route);
+  const img=page.locator('.detail-visual img');
+  await expect(img).toHaveAttribute('src','/media/content/library/mavvix-concept-'+file+'.webp');
+  await expect.poll(()=>img.evaluate((el:HTMLImageElement)=>el.complete?el.naturalWidth:0)).toBe(414);
+  await expect(page.locator('.detail-visual .photo-disclosure')).toBeVisible();
+ }
 });

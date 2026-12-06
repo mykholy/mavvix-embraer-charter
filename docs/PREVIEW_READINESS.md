@@ -1,0 +1,4 @@
+# Client preview readiness
+Browser journeys now execute the real Next.js production build with disposable, masked Basic Authentication credentials on localhost rather than the development server. Existing production preview smoke test continues to verify unauthenticated rejection. Screenshots include tools and detail routes in both languages and mobile/desktop.
+The About and Contact default images reuse existing conceptual assets, without replacing client-supplied images or adding unverified company information. DatabaseSeeder applies the new assignments once. No new source photographs are claimed.
+After deploying the API run db:seed --force if not in the deployment script; deploy the frontend and verify the production domain. Lighthouse is measured in isolated CI and is not a live-server measurement. Private preview remains noindex. Confirm actual company contact details and imagery, operator/contracting-party and legal approval before public launch.

@@ -47,9 +47,14 @@ jobs:
       - name: Start services
         run: |
           (cd apps/api && nohup php artisan serve --host=127.0.0.1 --port=8000 > /tmp/charter-api.log 2>&1 &)
-          (cd apps/web && nohup npm run dev -- --hostname 127.0.0.1 > /tmp/charter-web.log 2>&1 &)
+          password="$(openssl rand -hex 24)"
+          echo "::add-mask::$password"
+          echo "TEST_PREVIEW_USER=ci-browser" >> "$GITHUB_ENV"
+          echo "TEST_PREVIEW_PASSWORD=$password" >> "$GITHUB_ENV"
+          echo "TEST_BASE_URL=http://127.0.0.1:3000" >> "$GITHUB_ENV"
+          (cd apps/web && PUBLIC_LAUNCH=false PREVIEW_USER=ci-browser PREVIEW_PASSWORD="$password" PUBLIC_SITE_URL=http://127.0.0.1:3000 nohup npm run start -- --hostname 127.0.0.1 --port 3000 > /tmp/charter-web.log 2>&1 &)
           for i in $(seq 1 60); do
-            if curl -fsS http://127.0.0.1:8000/up >/dev/null && curl -fsS http://127.0.0.1:3000/en >/dev/null; then exit 0; fi
+            if curl -fsS http://127.0.0.1:8000/up >/dev/null && curl -fsS -u "ci-browser:$password" http://127.0.0.1:3000/en >/dev/null; then exit 0; fi
             sleep 2
           done
           cat /tmp/charter-api.log /tmp/charter-web.log
