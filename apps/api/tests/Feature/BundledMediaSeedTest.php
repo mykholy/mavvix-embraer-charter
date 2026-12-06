@@ -40,4 +40,17 @@ class BundledMediaSeedTest extends TestCase{
   Storage::disk('public')->assertExists($path);
   Storage::disk('public')->assertExists('content/library/mavvix-cargo-hero.avif');
  }
+ public function test_previously_seeded_database_gets_new_article_default_without_resetting_old_choices():void{
+  Storage::fake('public');$this->seed();
+  $article=ContentEntry::where('kind','article')->where('slug','private-aviation-inquiries')->firstOrFail();
+  $service=ContentEntry::where('kind','service')->where('slug','private-jet')->firstOrFail();
+  $article->update(['library_image'=>null]);$service->update(['library_image'=>null,'image'=>'content/client-service.png']);
+  \App\Models\SiteSetting::where('key','visual_defaults_article_v1')->delete();
+  $this->seed();
+  $this->assertSame('content/library/mavvix-private-jet.avif',$article->fresh()->library_image);
+  $this->assertSame('content/client-service.png',$service->fresh()->image);
+  $this->assertNull($service->fresh()->library_image);
+  $article->update(['library_image'=>null]);$this->seed();
+  $this->assertNull($article->fresh()->library_image);
+ }
 }

@@ -27,14 +27,18 @@ class VisualAssetSeeder extends Seeder{
    $asset=MediaAsset::firstOrCreate(['path'=>$path],['name'=>$name,'collection'=>'Aviation concepts','alt'=>['en'=>$name,'ar'=>$ar],'caption'=>['en'=>'AI-generated illustration; not an actual company aircraft.','ar'=>'صورة توضيحية مولدة بالذكاء الاصطناعي، وليست طائرة مملوكة للشركة.'],'source'=>'Original AI-generated concept by Mavvix Software; not verified operational photography.']);
    $registered[$key]=$asset->path;
   }
-  if(count($registered)!==2||SiteSetting::where('key','visual_defaults_v1')->exists())return;
-  DB::transaction(function()use($registered){
-   $map=['service'=>['heavy-cargo'=>'cargo','specialized-cargo'=>'cargo','private-jet'=>'private','business-aviation'=>'private'],'aircraft'=>['private-jets'=>'private'],'article'=>['private-aviation-inquiries'=>'private']];
+  if(count($registered)!==2)return;
+  $groups=[
+   'visual_defaults_v1'=>['service'=>['heavy-cargo'=>'cargo','specialized-cargo'=>'cargo','private-jet'=>'private','business-aviation'=>'private'],'aircraft'=>['private-jets'=>'private']],
+   'visual_defaults_article_v1'=>['article'=>['private-aviation-inquiries'=>'private']],
+  ];
+  foreach($groups as $marker=>$map)DB::transaction(function()use($registered,$marker,$map){
+   if(SiteSetting::where('key',$marker)->exists())return;
    foreach($map as $kind=>$entries)foreach($entries as $slug=>$key){
     $entry=ContentEntry::where('kind',$kind)->where('slug',$slug)->first();
     if($entry&&$entry->status==='published'&&!$entry->image&&!$entry->library_image)$entry->update(['library_image'=>$registered[$key]]);
    }
-   SiteSetting::firstOrCreate(['key'=>'visual_defaults_v1'],['value'=>['applied'=>true]]);
+   SiteSetting::firstOrCreate(['key'=>$marker],['value'=>['applied'=>true]]);
   });
  }
 }
