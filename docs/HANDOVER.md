@@ -1,19 +1,20 @@
-# Client handover gate
-## Verified baseline
-PR #12 merged after 25 PHPUnit tests, 84 assertions, 20 browser tests, MySQL and preview smoke checks passed. Evidence: https://github.com/mykholy/mavvix-embraer-charter/actions/runs/47571719894
-## Release candidate
-Customer directory, backfill, due follow-up queue, scheduled in-app notifications and authorized PDF rendering test. Await CI on this candidate.
-## Private preview checklist
-1. Approve provisional branding and illustrative visuals; replace with licensed client images when available.
-2. Provision two HTTPS hosts and persistent MySQL/media; configure shared token and preview credentials outside Git.
-3. Run migrations, seed empty preview database, create unique administrator via charter:admin. Never reuse CI credentials.
-4. Configure scheduler every minute, mail delivery, encrypted backups and restore drill. Verify HTTPS URLs using scripts/verify-preview.sh.
-5. Verify login, image upload, live content publish, inquiry delivery, assignment, due notification, authorized PDF and mobile/desktop appearance on actual hosts.
-6. Provide preview URL and admin account through separate secure communication; confirm client acceptance.
-## Public launch gates
-Verified company details, licenses/operating role and trademark clearance; approved privacy/legal text; approved images; real contact details; security/performance and backup review; explicit launch approval. Keep PUBLIC_LAUNCH=false until approved.
-## Known scope gaps
-Two unique generated photos (target 40–60); not all original admin capabilities, Arabic admin localization, analytics, rich media insertion, Lighthouse audit, real mail and hosting. No public URL or verified production infrastructure available. Do not describe candidate as complete production release.
+# Embraer Charter — client handover gate (2026-12-06)
 
-## Post-merge browser regression
-Run 47598754194 had 19/20 browser passes; the desktop admin sign-in submitted an empty Livewire password state even though the DOM input showed the value. The candidate now waits for Livewire/Alpine initialization and uses actual sequential key input, then checks field values before submitting. Added customer directory browser navigation. Re-run required; no test disabled.
+## Verified baseline
+Main e652c6c9e2e211888afe6896882f57c85d9d8eed includes PRs 1–15. Run 47600541553: 28 backend tests, 102 assertions, 20 browser tests. MySQL: 47600541645. Lighthouse: 47600541517. These are isolated CI results, not live-server acceptance.
+
+## Preview deployment
+- Proposed hosts: embraer-charter.mavvix.com and embraer-admin.mavvix.com. DNS lookup on 2026-12-06 returned no records for either. Hosting is not verified.
+- Use the separately distributed deployment/media pack. It contains 16 small WebP concept images; the two larger bundled assets are already in Git. Import requires a local pack directory, not a URL.
+- Provision HTTPS hosts and persistent database/media, set unique secrets and keep public launch disabled. Create a unique admin via charter:admin. Schedule follow-up checks every minute via Laravel scheduler. Verify real email, backups and restore separately.
+- Verify both locales, admin login, upload and publish, inquiry delivery, assigned follow-up, authorized PDF, and responsive appearance on the actual hosts.
+- Share preview credentials separately; never include environment files, CI credentials or internal tokens in handover material.
+
+## New import verification candidate
+Validate manifest metadata, checksums, duplicates and targets before mutation. Restore missing registered files only from matching verified contents. Tests cover valid import, preservation of custom fields and edits, idempotent reimport and rejection of an invalid checksum before mutation. CI must pass. This does not claim that the external 16-image pack has been imported on a live server.
+
+## Before public launch
+Verify legal entity, trademark and operating role, applicable licensing, contact details, privacy text, licensed imagery and public launch approval. Keep both launch flags false until approved.
+
+## Outstanding original scope
+40–60 distinct high-resolution photographs (18 concepts available, 16 low-resolution crops separately distributed); complete Arabic admin localization, advanced visual builder and analytics, rich media insertion, real mail delivery, hosted backup/restore, live verification and final client acceptance. Do not claim full contractual completion.
