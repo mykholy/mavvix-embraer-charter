@@ -1,0 +1,61 @@
+name: Production performance audit
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, 'feat/performance-handover']
+permissions:
+  contents: read
+jobs:
+  lighthouse:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring, intl, sqlite, pdo_sqlite, dom, fileinfo, gd, zip
+          coverage: none
+          tools: composer:v2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install and seed disposable backend
+        working-directory: apps/api
+        run: |
+          mkdir -p bootstrap/cache storage/framework/{cache/data,sessions,views} storage/logs storage/app/{public,private}
+          cp .env.example .env
+          composer install --no-interaction --prefer-dist
+          php artisan key:generate
+          touch database/database.sqlite
+          echo "DB_DATABASE=$PWD/database/database.sqlite" >> "$GITHUB_ENV"
+          DB_DATABASE="$PWD/database/database.sqlite" php artisan migrate --seed --force
+          php artisan storage:link
+      - name: Build production frontend and install audit tools
+        working-directory: apps/web
+        run: |
+          npm install --no-audit --no-fund
+          npm run build
+          npm install --no-save --package-lock=false --no-audit --no-fund lighthouse@12
+          npx playwright install --with-deps chromium
+      - name: Launch loopback-only production audit servers
+        run: |
+          (cd apps/api && nohup php artisan serve --host=127.0.0.1 --port=8000 >/tmp/charter-perf-api.log 2>&1 &)
+          (cd apps/web && PUBLIC_LAUNCH=true PUBLIC_SITE_URL=http://127.0.0.1:3000 nohup npm run start -- --hostname 127.0.0.1 >/tmp/charter-perf-web.log 2>&1 &)
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:8000/up >/dev/null && curl -fsS http://127.0.0.1:3000/en >/dev/null; then exit 0; fi
+            sleep 2
+          done
+          cat /tmp/charter-perf-api.log /tmp/charter-perf-web.log
+          exit 1
+      - name: Audit English and Arabic production pages
+        working-directory: apps/web
+        run: node scripts/lighthouse-audit.mjs
+      - name: Publish measured reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-evidence
+          path: apps/web/performance-reports/
+          retention-days: 14
+          if-no-files-found: error
