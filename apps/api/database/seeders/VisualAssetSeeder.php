@@ -10,6 +10,7 @@ class VisualAssetSeeder extends Seeder{
    'private'=>['private-jet.avif','Executive aviation concept','مشهد توضيحي للطيران الخاص'],
   ];
   $registered=[];
+  $disk=Storage::disk('public');
   foreach($assets as $key=>[$file,$name,$ar]){
    $source=base_path('../web/public/brand/'.$file);
    if(!is_file($source))throw new \RuntimeException('Bundled hero asset missing: '.$file);
@@ -21,7 +22,6 @@ class VisualAssetSeeder extends Seeder{
     $registered[$key]=$existing->path;continue;
    }
    $path='content/library/mavvix-'.$file;
-   $disk=Storage::disk('public');
    if($disk->exists($path)&&hash('sha256',$disk->get($path))!==$hash)throw new \RuntimeException('Media path collision: '.$path);
    if(!$disk->exists($path)&&!$disk->put($path,$data))throw new \RuntimeException('Unable to import bundled media.');
    $asset=MediaAsset::firstOrCreate(['path'=>$path],['name'=>$name,'collection'=>'Aviation concepts','alt'=>['en'=>$name,'ar'=>$ar],'caption'=>['en'=>'AI-generated illustration; not an actual company aircraft.','ar'=>'صورة توضيحية مولدة بالذكاء الاصطناعي، وليست طائرة مملوكة للشركة.'],'source'=>'Original AI-generated concept by Mavvix Software; not verified operational photography.']);
